@@ -1,0 +1,30 @@
+{
+  "name": "iims-pmic-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IIMS PMIC 2026 — static championship website",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prepare-assets.mjs",
+    "check": "node scripts/check-links.mjs && node scripts/scan-svg.mjs",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/inter": "5.1.1",
+    "@fontsource/oswald": "5.1.1",
+    "@fontsource/rajdhani": "5.1.1",
+    "gsap": "3.12.7",
+    "lenis": "1.1.20",
+    "simple-icons": "14.3.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5",
+    "vitest": "3.1.1"
+  },
+  "allowScripts": {
+    "sharp@0.33.5": true
+  }
+}

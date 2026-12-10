@@ -1,0 +1,67 @@
+import { describe, it, expect } from 'vitest';
+import { checkDirectory, checkFileContent } from '../scripts/check-links.mjs';
+
+describe('checkFileContent', () => {
+  it('passes a clean page with only allowlisted outbound links and relative/self-hosted assets', () => {
+    const content = `
+<html>
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/main.js"></script>
+<a href="https://discord.gg/95tUESzMg" target="_blank" rel="noopener noreferrer">Discord</a>
+<a href="https://forms.gle/x" target="_blank" rel="noopener noreferrer">Register</a>
+</html>`;
+    expect(checkFileContent(content)).toEqual([]);
+  });
+
+  it('fails on external link to disallowed host', () => {
+    const content = '<a href="https://evil.com/phish">click</a>';
+    const problems = checkFileContent(content);
+    expect(problems.length).toBeGreaterThan(0);
+    expect(problems[0]).toContain('evil.com');
+  });
+
+  it('fails on target="_blank" without rel="noopener noreferrer"', () => {
+    const content = '<a href="https://discord.gg/95tUESzMg" target="_blank">Discord</a>';
+    const problems = checkFileContent(content);
+    expect(problems.length).toBeGreaterThan(0);
+    expect(problems[0]).toContain('noopener noreferrer');
+  });
+
+  it('fails on remote script asset', () => {
+    const content = '<script src="https://evil.com/track.js"></script>';
+    const problems = checkFileContent(content);
+    expect(problems.length).toBeGreaterThan(0);
+  });
+
+  it('fails on remote stylesheet', () => {
+    const content = '<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=x">';
+    const problems = checkFileContent(content);
+    expect(problems.length).toBeGreaterThan(0);
+  });
+
+  it('fails on remote image', () => {
+    const content = '<img src="https://evil.com/logo.png">';
+    const problems = checkFileContent(content);
+    expect(problems.length).toBeGreaterThan(0);
+  });
+
+  it('allows relative asset paths', () => {
+    const content = '<link rel="stylesheet" href="css/styles.css"><img src="assets/icons/og-image.png">';
+    expect(checkFileContent(content)).toEqual([]);
+  });
+
+  it('fails on root-absolute asset paths (/css/...)', () => {
+    const content = '<link rel="stylesheet" href="/css/styles.css"><img src="/assets/icons/og-image.png">';
+    const problems = checkFileContent(content);
+    expect(problems.length).toBeGreaterThan(0);
+    expect(problems[0]).toContain('root-absolute asset path');
+  });
+});
+
+describe('checkDirectory on real /public', () => {
+  it('all public html/css/js pass', () => {
+    const { problems, files } = checkDirectory('public');
+    expect(files.length).toBeGreaterThan(0);
+    expect(problems.length).toBe(0);
+  });
+});

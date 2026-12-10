@@ -1,0 +1,4 @@
+Contact: mailto:esportsclub@iimscollege.edu.np
+Canonical: https://iimscollege.edu.np/pimc/.well-known/security.txt
+Policy: https://iimscollege.edu.np/pimc/SECURITY.md
+Acknowledgments: None

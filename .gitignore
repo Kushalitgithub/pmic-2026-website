@@ -1,0 +1,15 @@
+.env
+.env.local
+.env.*.local
+node_modules/
+dist/
+build/
+reference/
+*.log
+npm-debug.log*
+coverage/
+.idea/
+.vscode/
+*.pem
+.DS_Store
+pnpm-lock.yaml

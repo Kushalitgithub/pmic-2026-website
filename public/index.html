@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>IIMS PMIC 2026 — IIMS PUBG Mobile Inter-College Championship</title>
+  <meta name="description"
+    content="IIMS PUBG Mobile Inter-College Championship 2026. 512 teams, 2,048 players, NPR 5,50,000 prize pool. Hosted by IIMS College, Kathmandu and presented by IIMS eSports Club.">
+  <meta name="theme-color" content="#0A0B0E">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IIMS PMIC 2026 — IIMS PUBG Mobile Inter-College Championship">
+  <meta property="og:description"
+    content="512 teams · 2,048 players · NPR 5,50,000 prize pool · Live Grand Final Jan 30 at IIMS College, Kathmandu.">
+  <meta property="og:image" content="./assets/icons/og-image.png">
+
+  <!-- Favicons derived from IEC Logo -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+
+  <!-- Preload Critical Display Font -->
+  <link rel="preload" href="./assets/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. STICKY NAVIGATION -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-logos" aria-label="IIMS PMIC 2026 Home">
+        <span class="brand-logo-wrap">
+          <picture>
+            <source srcset="./assets/logos/iims-college-logo.avif" type="image/avif">
+            <source srcset="./assets/logos/iims-college-logo.webp" type="image/webp">
+            <img src="./assets/logos/iims-college-logo.png" alt="IIMS College" width="174" height="94"
+              class="brand-logo--iims">
+          </picture>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-logo-wrap">
+          <picture>
+            <source srcset="./assets/logos/iec-esports-club-logo.avif" type="image/avif">
+            <source srcset="./assets/logos/iec-esports-club-logo.webp" type="image/webp">
+            <img src="./assets/logos/iec-esports-club-logo.png" alt="IIMS eSports Club" width="80" height="94"
+              class="brand-logo--iec">
+          </picture>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#format">Format</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#community">Community</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#venue">Venue</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-socials" data-social-slot="nav" aria-label="Social Media Links"></div>
+        <a href="#registration" class="btn btn--primary" data-register-cta>REGISTER NOW</a>
+      </div>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu"
+        aria-label="Open navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Overlay Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile Navigation" hidden>
+    <div class="mobile-menu__top">
+      <div class="brand-logos">
+        <picture>
+          <source srcset="./assets/logos/iims-college-logo.webp" type="image/webp">
+          <img src="./assets/logos/iims-college-logo.png" alt="IIMS College" width="174" height="94"
+            class="brand-logo--iims">
+        </picture>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <picture>
+          <source srcset="./assets/logos/iec-esports-club-logo.webp" type="image/webp">
+          <img src="./assets/logos/iec-esports-club-logo.png" alt="IIMS eSports Club" width="80" height="94"
+            class="brand-logo--iec">
+        </picture>
+      </div>
+      <button type="button" class="nav-toggle" id="mobile-menu-close" aria-label="Close navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="mobile-menu__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#format">Format</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#venue">Venue</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="mobile-menu__bottom">
+      <div class="mobile-menu__socials" data-social-slot="mobile-menu"></div>
+      <a href="#registration" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="hero" aria-label="Hero">
+      <div class="hero__moods" aria-hidden="true">
+        <div class="hero__mood hero__mood--golden is-active"></div>
+        <div class="hero__mood hero__mood--storm"></div>
+        <div class="hero__mood hero__mood--dark"></div>
+      </div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__split-panel" aria-hidden="true"></div>
+      <canvas class="hero__particles" id="hero-particles" aria-hidden="true"></canvas>
+
+      <!-- Original Plane Flyover SVG -->
+      <svg class="hero__plane" id="hero-plane" viewBox="0 0 120 48" fill="currentColor" aria-hidden="true">
+        <path d="M112 24l-26-5L52 4H40l14 15-28 2L14 11H6l6 13-6 13h8l12-10 28 2-14 15h12l34-15 26-5c4-.8 4-3.2 0-4z" />
+      </svg>
+
+      <!-- Original Airdrop Crate + Parachute SVG -->
+      <svg class="hero__airdrop" id="hero-airdrop" viewBox="0 0 96 128" fill="none" aria-hidden="true">
+        <path d="M12 42C12 18 84 18 84 42C66 36 30 36 12 42Z" fill="#F2A900" fill-opacity="0.25" stroke="#F2A900"
+          stroke-width="2" />
+        <path d="M16 41L36 82M48 38V82M80 41L60 82" stroke="#A1A7B5" stroke-width="1.5" />
+        <rect x="28" y="82" width="40" height="32" rx="2" fill="#C8102E" stroke="#F2A900" stroke-width="2" />
+        <path d="M28 92H68M48 82V114" stroke="#38BDF8" stroke-width="2" />
+      </svg>
+
+      <!-- Original Layered Parallax Soldier & Level-3 Helmet Silhouettes -->
+      <svg class="hero__silhouettes" id="hero-silhouettes" viewBox="0 0 520 460" fill="none" aria-hidden="true">
+        <g id="silhouette-back" opacity="0.55">
+          <!-- Backpack Soldier Silhouette -->
+          <path
+            d="M340 120c18 0 32 14 32 32v14c0 12-6 22-14 28l34 24 18 84-26 6-14-56-10 128h-66l-10-126-18 54-26-8 22-82 32-24c-8-6-14-16-14-28v-14c0-18 14-32 32-32z"
+            fill="#1B1E26" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" />
+          <!-- Tactical Backpack -->
+          <rect x="368" y="182" width="38" height="68" rx="6" fill="#12141A" stroke="#F2A900" stroke-opacity="0.4"
+            stroke-width="2" />
+        </g>
+        <g id="silhouette-front">
+          <!-- Level 3 Helmet Operator Silhouette -->
+          <path
+            d="M195 72c34 0 60 26 60 60v18c0 20-12 38-28 46l48 34 26 112-36 10-18-76-14 184H145l-12-182-22 74-36-10 28-112 48-34c-16-8-28-26-28-46v-18c0-34 26-60 60-60z"
+            fill="#0F1117" stroke="#F2A900" stroke-opacity="0.5" stroke-width="2" />
+          <!-- Level 3 Helmet Visor -->
+          <path d="M148 112h94v34c0 14-16 24-47 24s-47-10-47-24v-34z" fill="#1B1E26" stroke="#F2A900"
+            stroke-width="2" />
+          <rect x="162" y="122" width="66" height="12" rx="2" fill="#38BDF8" fill-opacity="0.35" />
+        </g>
+      </svg>
+
+      <!-- Interactive Crosshair / Scope Reticle -->
+      <svg class="hero__crosshair" id="hero-crosshair" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+        <circle cx="42" cy="42" r="28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" />
+        <circle cx="42" cy="42" r="4" fill="currentColor" />
+        <line x1="42" y1="4" x2="42" y2="20" stroke="currentColor" stroke-width="2" />
+        <line x1="42" y1="64" x2="42" y2="80" stroke="currentColor" stroke-width="2" />
+        <line x1="4" y1="42" x2="20" y2="42" stroke="currentColor" stroke-width="2" />
+        <line x1="64" y1="42" x2="80" y2="42" stroke="currentColor" stroke-width="2" />
+      </svg>
+
+      <div class="container hero__content">
+        <div class="hero__left">
+          <div class="hero__eyebrow">
+            <div class="brand-logos">
+              <picture>
+                <source srcset="./assets/logos/iims-college-logo.webp" type="image/webp">
+                <img src="./assets/logos/iims-college-logo.png" alt="IIMS College" width="174" height="94"
+                  class="brand-logo--iims">
+              </picture>
+              <span class="brand-divider" aria-hidden="true"></span>
+              <picture>
+                <source srcset="./assets/logos/iec-esports-club-logo.webp" type="image/webp">
+                <img src="./assets/logos/iec-esports-club-logo.png" alt="IIMS eSports Club" width="80" height="94"
+                  class="brand-logo--iec">
+              </picture>
+            </div>
+            <span class="hero__badge">
+              <span class="hero__badge-full">National Inter-College Championship</span>
+              <span class="hero__badge-short">National Championship 2026</span>
+            </span>
+          </div>
+
+          <h1 class="hero__headline">
+            <span>PLAY.</span>
+            <span>SURVIVE.</span>
+            <span class="is-accent">DOMINATE.</span>
+          </h1>
+
+          <p class="hero__subtitle">IIMS PUBG Mobile Inter-College Championship 2026</p>
+
+          <div class="hero__chips" aria-label="Tournament Key Stats">
+            <div class="stat-chip"><strong>512</strong> Teams</div>
+            <div class="stat-chip"><strong>2,048</strong> Players</div>
+            <div class="stat-chip"><strong>NPR 5,50,000</strong> Prize Pool</div>
+            <div class="stat-chip"><strong>30 JAN</strong> Grand Final</div>
+          </div>
+
+          <div class="hero__ctas">
+            <a href="#registration" class="btn btn--primary btn--lg" data-register-cta>Register Now</a>
+            <a href="#format" class="btn btn--secondary btn--lg">View Format</a>
+          </div>
+
+          <div class="hero__squad-row">
+            <span class="hero__squad-label">Join the squad</span>
+            <div class="hero__squad-icons" data-social-slot="hero"></div>
+          </div>
+        </div>
+
+        <div class="hero__timers" aria-label="Live Countdowns in Nepal Time">
+          <div class="timer-card hud-card">
+            <div class="timer-card__label">
+              <span>Registration Closes</span>
+              <span class="timer-card__tz">JAN 8, 2027 · NPT (UTC+5:45)</span>
+            </div>
+            <div class="timer-grid" data-countdown="2027-01-08T23:59:59+05:45">
+              <div class="timer-unit"><span class="timer-unit__val" data-unit="days">00</span><span
+                  class="timer-unit__lbl">Days</span></div>
+              <div class="timer-unit"><span class="timer-unit__val" data-unit="hours">00</span><span
+                  class="timer-unit__lbl">Hours</span></div>
+              <div class="timer-unit"><span class="timer-unit__val" data-unit="mins">00</span><span
+                  class="timer-unit__lbl">Mins</span></div>
+              <div class="timer-unit"><span class="timer-unit__val" data-unit="secs">00</span><span
+                  class="timer-unit__lbl">Secs</span></div>
+            </div>
+          </div>
+
+          <div class="timer-card hud-card">
+            <div class="timer-card__label">
+              <span>Live Grand Final</span>
+              <span class="timer-card__tz">JAN 30, 2027 · NPT (UTC+5:45)</span>
+            </div>
+            <div class="timer-grid" data-countdown="2027-01-30T10:00:00+05:45">
+              <div class="timer-unit"><span class="timer-unit__val" data-unit="days">00</span><span
+                  class="timer-unit__lbl">Days</span></div>
+              <div class="timer-unit"><span class="timer-unit__val" data-unit="hours">00</span><span
+                  class="timer-unit__lbl">Hours</span></div>
+              <div class="timer-unit"><span class="timer-unit__val" data-unit="mins">00</span><span
+                  class="timer-unit__lbl">Mins</span></div>
+              <div class="timer-unit"><span class="timer-unit__val" data-unit="secs">00</span><span
+                  class="timer-unit__lbl">Secs</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kill-Feed Announcement Ticker -->
+      <div class="kill-feed" aria-label="Tournament Announcements">
+        <div class="kill-feed__track">
+          <span class="kill-feed__item"><span class="kill-feed__tag kill-feed__tag--amber">DROP</span> 512 Squads · 128
+            Colleges Targeted Across Nepal</span>
+          <span class="kill-feed__item"><span class="kill-feed__tag">PRIZE</span> NPR 5,50,000 Total Prize Pool</span>
+          <span class="kill-feed__item"><span class="kill-feed__tag kill-feed__tag--amber">REG</span> Registration
+            Window: Dec 12, 2026 – Jan 8, 2027</span>
+          <span class="kill-feed__item"><span class="kill-feed__tag">FINAL</span> Live Grand Final: Jan 30, 2027 at IIMS
+            College, Kathmandu</span>
+          <span class="kill-feed__item"><span class="kill-feed__tag kill-feed__tag--amber">STREAM</span> Watch Live on
+            @IIMSEsportsClub YouTube</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="kill-feed__item" aria-hidden="true"><span
+              class="kill-feed__tag kill-feed__tag--amber">DROP</span> 512 Squads · 128 Colleges Targeted Across
+            Nepal</span>
+          <span class="kill-feed__item" aria-hidden="true"><span class="kill-feed__tag">PRIZE</span> NPR 5,50,000 Total
+            Prize Pool</span>
+          <span class="kill-feed__item" aria-hidden="true"><span class="kill-feed__tag kill-feed__tag--amber">REG</span>
+            Registration Window: Dec 12, 2026 – Jan 8, 2027</span>
+          <span class="kill-feed__item" aria-hidden="true"><span class="kill-feed__tag">FINAL</span> Live Grand Final:
+            Jan 30, 2027 at IIMS College, Kathmandu</span>
+          <span class="kill-feed__item" aria-hidden="true"><span
+              class="kill-feed__tag kill-feed__tag--amber">STREAM</span> Watch Live on @IIMSEsportsClub YouTube</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT SECTION -->
+    <section class="section section--surface" id="about">
+      <div class="container">
+        <span class="section-kicker">01 // Briefing</span>
+        <h2 class="section-title">Built by Students. Hosted by IIMS.</h2>
+
+        <div class="about-grid">
+          <div class="hud-card">
+            <p class="section-lead" style="margin-bottom: 16px;">
+              <strong>IIMS PMIC 2026</strong> (IIMS PUBG Mobile Inter-College Championship) is a national-level PUBG
+              Mobile tournament open to colleges across Nepal — bringing together <strong>512 teams</strong> and
+              <strong>2,048 players</strong> for four online qualifying rounds and a live on-site Grand Final.
+            </p>
+            <p style="color: var(--text-secondary); margin: 0;">
+              Presented by the <strong>IIMS eSports Club (IEC)</strong>, a student-led club of IIMS College formed in
+              2026 by a nine-member founding team, and hosted at IIMS College in Kathmandu.
+            </p>
+            <p class="about-motto">4 Online Qualifying Rounds + 1 Live Grand Final at IIMS College</p>
+          </div>
+
+          <div class="about-stats">
+            <div class="hud-card">
+              <div class="about-stat__num">128</div>
+              <div class="about-stat__label">Colleges Targeted</div>
+            </div>
+            <div class="hud-card">
+              <div class="about-stat__num">512</div>
+              <div class="about-stat__label">Teams at Capacity</div>
+            </div>
+            <div class="hud-card">
+              <div class="about-stat__num">2,048</div>
+              <div class="about-stat__label">Competing Players</div>
+            </div>
+            <div class="hud-card">
+              <div class="about-stat__num">2026</div>
+              <div class="about-stat__label">IEC Founded</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TOURNAMENT PATH (SAFE-ZONE + ROUNDS) -->
+    <section class="section" id="format">
+      <div class="container">
+        <span class="section-kicker">02 // Tournament Path</span>
+        <h2 class="section-title">Survive the Shrinking Safe Zone</h2>
+        <p class="section-lead">
+          Every group features 16 teams (64 players) playing 4 to 6 matches per group. Only the top squads advance
+          through each phase from 512 teams down to 1 Champion.
+        </p>
+
+        <div class="zone-layout" id="zone-pinned-scene">
+          <div class="zone-sticky" id="zone-sticky">
+            <div class="zone-radar" aria-live="polite">
+              <div class="zone-radar__grid" aria-hidden="true"></div>
+              <div class="zone-circle" id="zone-circle">
+                <div class="zone-circle__inner">
+                  <span class="zone-circle__count" id="zone-count">512</span>
+                  <span class="zone-circle__stage" id="zone-stage">Round 1 · 32 Groups</span>
+                </div>
+              </div>
+            </div>
+            <div class="zone-steps" role="tablist" aria-label="Tournament Elimination Stages">
+              <button type="button" class="zone-step-btn is-active" data-zone-index="0">512</button>
+              <button type="button" class="zone-step-btn" data-zone-index="1">128</button>
+              <button type="button" class="zone-step-btn" data-zone-index="2">64</button>
+              <button type="button" class="zone-step-btn" data-zone-index="3">32</button>
+              <button type="button" class="zone-step-btn" data-zone-index="4">16</button>
+              <button type="button" class="zone-step-btn" data-zone-index="5">1 Champion</button>
+            </div>
+          </div>
+
+          <div class="rounds-cards" id="rounds-cards-col">
+            <article class="hud-card round-card" data-zone-step="0">
+              <div class="round-card__head">
+                <strong>Round 1</strong>
+                <span class="round-card__date">Jan 14–17 · Online</span>
+              </div>
+              <div class="round-card-meta">
+                <div><span>Teams In</span>512 (32 groups)</div>
+                <div><span>Matches</span>4 per group</div>
+                <div><span>Advancing</span>Top 4 each</div>
+                <div><span>Teams Out</span>128</div>
+              </div>
+            </article>
+            <div class="round-break-pill">Break day: January 18 (no games)</div>
+
+            <article class="hud-card round-card" data-zone-step="1">
+              <div class="round-card__head">
+                <strong>Round 2</strong>
+                <span class="round-card__date">Jan 19–22 · Online</span>
+              </div>
+              <div class="round-card-meta">
+                <div><span>Teams In</span>128 (8 groups)</div>
+                <div><span>Matches</span>4 per group</div>
+                <div><span>Advancing</span>Top 8 each</div>
+                <div><span>Teams Out</span>64</div>
+              </div>
+            </article>
+            <div class="round-break-pill">Break day: January 23 (no games)</div>
+
+            <article class="hud-card round-card" data-zone-step="2">
+              <div class="round-card__head">
+                <strong>Round 3</strong>
+                <span class="round-card__date">Jan 24–25 · Online</span>
+              </div>
+              <div class="round-card-meta">
+                <div><span>Teams In</span>64 (4 groups)</div>
+                <div><span>Matches</span>5 per group</div>
+                <div><span>Advancing</span>Top 8 each</div>
+                <div><span>Teams Out</span>32</div>
+              </div>
+            </article>
+            <div class="round-break-pill">Break day: January 26 (no games)</div>
+
+            <article class="hud-card round-card" data-zone-step="3">
+              <div class="round-card__head">
+                <strong>Round 4</strong>
+                <span class="round-card__date">Jan 27–28 · Online</span>
+              </div>
+              <div class="round-card-meta">
+                <div><span>Teams In</span>32 (2 groups)</div>
+                <div><span>Matches</span>5 per group</div>
+                <div><span>Advancing</span>Top 8 each</div>
+                <div><span>Teams Out</span>16</div>
+              </div>
+            </article>
+            <div class="round-break-pill">Break day: January 29 (no games)</div>
+
+            <article class="hud-card round-card round-card--final" data-zone-step="4">
+              <div class="round-card__head">
+                <strong>Grand Final</strong>
+                <span class="round-card__date">Jan 30 · On site at IIMS</span>
+              </div>
+              <div class="round-card-meta">
+                <div><span>Teams In</span>16 (1 group)</div>
+                <div><span>Matches</span>6 matches</div>
+                <div><span>Advancing</span>1 Champion</div>
+                <div><span>Prize Pool</span>NPR 5,50,000</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Full-Width Rounds Table (Desktop/Tablet >= 768px) -->
+        <div class="rounds-table-block">
+          <h3 class="rounds-table-title">Full Stage Breakdown</h3>
+          <div class="rounds-table-wrap">
+            <table class="rounds-table">
+              <thead>
+                <tr>
+                  <th>Round</th>
+                  <th>Teams In</th>
+                  <th>Groups</th>
+                  <th>Matches</th>
+                  <th>Advancing</th>
+                  <th>Teams Out</th>
+                  <th>Dates</th>
+                  <th>Where</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Round 1</strong></td>
+                  <td>512</td>
+                  <td>32 groups</td>
+                  <td>4</td>
+                  <td>Top 4 each</td>
+                  <td>128</td>
+                  <td>Jan 14–17</td>
+                  <td>Online</td>
+                </tr>
+                <tr class="is-break">
+                  <td colspan="8">Break day: January 18 (no games)</td>
+                </tr>
+                <tr>
+                  <td><strong>Round 2</strong></td>
+                  <td>128</td>
+                  <td>8 groups</td>
+                  <td>4</td>
+                  <td>Top 8 each</td>
+                  <td>64</td>
+                  <td>Jan 19–22</td>
+                  <td>Online</td>
+                </tr>
+                <tr class="is-break">
+                  <td colspan="8">Break day: January 23 (no games)</td>
+                </tr>
+                <tr>
+                  <td><strong>Round 3</strong></td>
+                  <td>64</td>
+                  <td>4 groups</td>
+                  <td>5</td>
+                  <td>Top 8 each</td>
+                  <td>32</td>
+                  <td>Jan 24–25</td>
+                  <td>Online</td>
+                </tr>
+                <tr class="is-break">
+                  <td colspan="8">Break day: January 26 (no games)</td>
+                </tr>
+                <tr>
+                  <td><strong>Round 4</strong></td>
+                  <td>32</td>
+                  <td>2 groups</td>
+                  <td>5</td>
+                  <td>Top 8 each</td>
+                  <td>16</td>
+                  <td>Jan 27–28</td>
+                  <td>Online</td>
+                </tr>
+                <tr class="is-break">
+                  <td colspan="8">Break day: January 29 (no games)</td>
+                </tr>
+                <tr class="is-final">
+                  <td><strong>Grand Final</strong></td>
+                  <td>16</td>
+                  <td>1 group</td>
+                  <td>6</td>
+                  <td>1 Champion</td>
+                  <td>—</td>
+                  <td>Jan 30</td>
+                  <td>On site</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TIMELINE -->
+    <section class="section section--surface" id="timeline">
+      <div class="container">
+        <span class="section-kicker">03 // 50-Day Campaign</span>
+        <h2 class="section-title">Tournament Timeline</h2>
+        <p class="section-lead">From squad registration on December 12, 2026 to the live Grand Final on January 30,
+          2027.</p>
+
+        <div class="timeline-wrap">
+          <div class="timeline-track" id="timeline-track">
+            <div class="timeline-line" aria-hidden="true"></div>
+            <svg class="timeline-parachute" id="timeline-parachute" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M4 14C4 6 28 6 28 14C22 12 10 12 4 14Z" fill="currentColor" fill-opacity="0.3"
+                stroke="currentColor" stroke-width="2" />
+              <path d="M6 14L13 24M16 12V24M26 14L19 24" stroke="currentColor" stroke-width="1.5" />
+              <rect x="11" y="24" width="10" height="6" fill="currentColor" />
+            </svg>
+
+            <article class="timeline-item hud-card">
+              <div class="timeline-item__date">Dec 12 – Jan 8</div>
+              <h3 class="timeline-item__title">Registration</h3>
+              <p class="timeline-item__desc">28-day team registration window across colleges and open categories.</p>
+            </article>
+
+            <article class="timeline-item hud-card">
+              <div class="timeline-item__date">Jan 9 – Jan 12</div>
+              <h3 class="timeline-item__title">Bracket Making</h3>
+              <p class="timeline-item__desc">4 days of seeding, lobby assignments, and team verification.</p>
+            </article>
+
+            <article class="timeline-item hud-card">
+              <div class="timeline-item__date">Jan 13</div>
+              <h3 class="timeline-item__title">Bracket Reveal</h3>
+              <p class="timeline-item__desc">Official groups and Round 1 schedules published on Discord &amp; Instagram.
+              </p>
+            </article>
+
+            <article class="timeline-item hud-card">
+              <div class="timeline-item__date">Jan 14 – Jan 30</div>
+              <h3 class="timeline-item__title">Match Days</h3>
+              <p class="timeline-item__desc">17 days covering online Rounds 1–4 and scheduled break days.</p>
+            </article>
+
+            <article class="timeline-item hud-card" style="border-color: var(--accent-amber);">
+              <div class="timeline-item__date">Jan 30, 2027</div>
+              <h3 class="timeline-item__title">Live Grand Final</h3>
+              <p class="timeline-item__desc">Top 16 squads battle live on stage at IIMS College, Kathmandu.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REGISTRATION -->
+    <section class="section" id="registration">
+      <div class="container">
+        <span class="section-kicker">04 // Squad Entry</span>
+        <h2 class="section-title">Register Your Squad</h2>
+        <p class="section-lead">
+          Up to 2 teams per college, plus open teams for +2, pass-out, and bachelor's students. Registration runs
+          December 12, 2026 to January 8, 2027.
+        </p>
+
+        <div class="reg-grid">
+          <ol class="reg-steps">
+            <li class="reg-step">
+              <span class="reg-step__num">01</span>
+              <div>
+                <h3>Assemble Your 4-Player Squad</h3>
+                <p>Confirm your roster under college representation (max 2 teams per college) or the open student
+                  category (+2, pass-out, bachelor's).</p>
+              </div>
+            </li>
+            <li class="reg-step">
+              <span class="reg-step__num">02</span>
+              <div>
+                <h3>Submit the Official Registration Form</h3>
+                <p>Enter accurate team details, in-game IDs, and college/student verification before January 8, 2027.
+                </p>
+              </div>
+            </li>
+            <li class="reg-step">
+              <span class="reg-step__num">03</span>
+              <div>
+                <h3>Complete Team Fee Verification</h3>
+                <p>Entry fee is NPR 5,000 per team, recorded and verified for official slot confirmation.</p>
+              </div>
+            </li>
+            <li class="reg-step">
+              <span class="reg-step__num">04</span>
+              <div>
+                <h3>Join Discord for Room IDs &amp; Brackets</h3>
+                <p>All match check-ins, bracket reveals (Jan 13), and lobby room IDs are coordinated on our official
+                  Discord.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="hud-card reg-cta-box">
+            <div>
+              <div class="section-kicker" style="margin-bottom: 6px;">Entry Fee</div>
+              <div class="reg-fee">NPR 5,000 <span
+                  style="font-size: 1rem; color: var(--text-secondary); font-family: var(--font-tech);">/ TEAM</span>
+              </div>
+            </div>
+            <p style="margin: 0; color: var(--text-secondary);">
+              Compete for the <strong>NPR 5,50,000</strong> prize pool across 512 slots. Registration closes January 8,
+              2027.
+            </p>
+            <div>
+              <button type="button" class="btn btn--primary btn--lg" id="main-register-btn" disabled
+                aria-disabled="true">Registration opens Dec 12</button>
+              <a href="#" class="btn btn--primary btn--lg" id="main-register-link" target="_blank"
+                rel="noopener noreferrer" hidden>Register Your Team</a>
+            </div>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+              Need help forming a squad or verifying eligibility? Ask in the <a href="https://discord.gg/95tUESzMg"
+                target="_blank" rel="noopener noreferrer"
+                style="color: var(--accent-amber); text-decoration: underline;">IEC Discord Server</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. JOIN THE COMMUNITY -->
+    <section class="section section--surface" id="community">
+      <div class="container">
+        <span class="section-kicker">05 // Squad Invite Lobby</span>
+        <h2 class="section-title">Join the Community</h2>
+        <p class="section-lead">Connect with IIMS eSports Club for live match updates, team-finding, highlights, and the
+          Grand Final broadcast.</p>
+        <div class="squad-grid" data-social-slot="cards"></div>
+      </div>
+    </section>
+
+    <!-- 8. GRAND FINAL / VENUE -->
+    <section class="section" id="venue">
+      <div class="container">
+        <span class="section-kicker">06 // The Arena</span>
+        <h2 class="section-title">Grand Final at IIMS College</h2>
+
+        <div class="venue-grid">
+          <div class="hud-card">
+            <h3
+              style="font-family: var(--font-display); font-size: 1.75rem; text-transform: uppercase; margin: 0 0 8px;">
+              January 30, 2027 · Kathmandu
+            </h3>
+            <p style="color: var(--text-secondary); margin: 0 0 18px;">
+              <strong>IIMS College</strong>, Naxal, Bhagwatibahal, Kathmandu. The top 16 squads from Round 4 compete
+              live on stage in front of 1,500+ expected visitors, featuring student performances and full broadcast
+              coverage.
+            </p>
+
+            <div class="venue-highlights">
+              <div class="stat-chip"><strong>1,500+</strong> Expected Visitors</div>
+              <div class="stat-chip"><strong>Live Stage</strong> Student Performances</div>
+              <div class="stat-chip"><strong>6 Matches</strong> Grand Final</div>
+            </div>
+
+            <div class="venue-actions">
+              <a href="https://maps.google.com/?q=IIMS+College+Naxal+Bhagwatibahal+Kathmandu" target="_blank"
+                rel="noopener noreferrer" class="btn btn--primary">
+                Open in Google Maps
+              </a>
+              <a href="https://www.youtube.com/@IIMSEsportsClub" target="_blank" rel="noopener noreferrer"
+                class="btn btn--secondary">
+                Watch on YouTube
+              </a>
+            </div>
+          </div>
+
+          <div class="hud-card"
+            style="display: flex; flex-direction: column; justify-content: center; background: radial-gradient(circle at 50% 45%, rgba(242, 169, 0, 0.14), var(--bg-elevated) 70%);">
+            <div class="section-kicker">Broadcast &amp; On-Site</div>
+            <h3
+              style="font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; margin: 0 0 10px;">
+              Can't Make It to Naxal?</h3>
+            <p style="color: var(--text-secondary); margin: 0 0 18px;">
+              Every Grand Final match will be streamed live on the official IIMS eSports Club YouTube channel.
+            </p>
+            <p
+              style="font-family: var(--font-tech); font-weight: 700; letter-spacing: 0.08em; color: var(--accent-amber); margin: 0;">
+              YOUTUBE.COM/@IIMSESPORTSCLUB
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. GUESTS SECTION (Hidden until attendance is confirmed) -->
+    <section class="section section--surface" id="guests" hidden>
+      <div class="container">
+        <span class="section-kicker">Special Appearances</span>
+        <h2 class="section-title">Featured Creators &amp; Guests</h2>
+        <p class="section-lead">Guest announcements for the January 30 Grand Final will be revealed here once confirmed.
+        </p>
+      </div>
+    </section>
+
+    <!-- 10. PARTNERS -->
+    <section class="section section--surface" id="partners">
+      <div class="container">
+        <span class="section-kicker">07 // Collaborations</span>
+        <h2 class="section-title">Become a Partner</h2>
+        <div class="hud-card"
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+          <div style="max-width: 62ch;">
+            <p style="margin: 0; color: var(--text-secondary);">
+              Interested in partnering with IIMS PMIC 2026 across our stage, livestream, and digital channels? Reach out
+              to the IIMS eSports Club team directly.
+            </p>
+          </div>
+          <a href="mailto:esportsclub@iimscollege.edu.np" class="btn btn--primary">Partner With Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ ACCORDION -->
+    <section class="section" id="faq">
+      <div class="container">
+        <span class="section-kicker">08 // Intel</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+              <span>Who is eligible to participate in IIMS PMIC 2026?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden>
+              Colleges across Nepal can enter up to 2 teams per college. Open teams are also welcome for +2, pass-out,
+              and bachelor's students.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+              <span>What is the registration fee and how many players per team?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              The entry fee is NPR 5,000 per team. Each squad consists of 4 players (512 teams / 2,048 players total).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+              <span>Which rounds are online and which is on-site?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              Rounds 1 to 4 (Jan 14–28) are played online. Only the Grand Final on January 30, 2027 is held live on site
+              at IIMS College, Naxal, Kathmandu.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+              <span>How do teams advance and how does scoring work?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              Each group has 16 teams playing 4 to 6 matches. Scoring combines placement points plus kill points. Round
+              1 advances the top 4 per group (512 → 128), and Rounds 2–4 advance the top 8 per group until 16 finalists
+              reach the Grand Final.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
+              <span>What are the fair play rules?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              All players must follow official tournament fair-play regulations, daily check-ins, and roster
+              verification. Any cheating, unauthorized third-party tools, or roster violations result in
+              disqualification.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">
+              <span>Where do we get updates, brackets, and support?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-6" role="region" aria-labelledby="faq-btn-6" hidden>
+              Join our official <a href="https://discord.gg/95tUESzMg" target="_blank" rel="noopener noreferrer"
+                style="color: var(--accent-amber); text-decoration: underline;">Discord</a> for match updates,
+              team-finding, and support, and follow <a href="https://www.instagram.com/iims_esports_club"
+                target="_blank" rel="noopener noreferrer"
+                style="color: var(--accent-amber); text-decoration: underline;">@iims_esports_club</a> on Instagram. You
+              can also email <a href="mailto:esportsclub@iimscollege.edu.np"
+                style="color: var(--accent-amber); text-decoration: underline;">esportsclub@iimscollege.edu.np</a>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="brand-logos" style="margin-bottom: 16px;">
+            <picture>
+              <source srcset="./assets/logos/iims-college-logo.webp" type="image/webp">
+              <img src="./assets/logos/iims-college-logo.png" alt="IIMS College" width="174" height="94"
+                class="brand-logo--iims">
+            </picture>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <picture>
+              <source srcset="./assets/logos/iec-esports-club-logo.webp" type="image/webp">
+              <img src="./assets/logos/iec-esports-club-logo.png" alt="IIMS eSports Club" width="80" height="94"
+                class="brand-logo--iec">
+            </picture>
+          </div>
+          <p style="color: var(--text-secondary); margin: 0; max-width: 40ch;">
+            IIMS PMIC 2026 — Hosted by IIMS College, Naxal, Bhagwatibahal, Kathmandu and presented by the IIMS eSports
+            Club.
+          </p>
+        </div>
+
+        <div>
+          <h3
+            style="font-family: var(--font-tech); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-amber); margin: 0 0 12px;">
+            Contact</h3>
+          <p style="margin: 0 0 8px;">
+            <a href="mailto:esportsclub@iimscollege.edu.np"
+              style="color: var(--text-primary);">esportsclub@iimscollege.edu.np</a>
+          </p>
+          <p style="margin: 0; color: var(--text-secondary);">iimscollege.edu.np</p>
+        </div>
+
+        <div>
+          <h3
+            style="font-family: var(--font-tech); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-amber); margin: 0 0 12px;">
+            Follow IEC</h3>
+          <div class="footer-socials" data-social-slot="footer"></div>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer">
+        IIMS PMIC 2026 is an independent college event organized by the IIMS eSports Club
+      </p>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating Discord Pill -->
+  <a href="https://discord.gg/95tUESzMg" target="_blank" rel="noopener noreferrer" class="floating-discord"
+    id="floating-discord" aria-label="Join our Discord (opens in a new tab)">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z" />
+    </svg>
+    <span>Join Discord</span>
+  </a>
+
+  <!-- Vendor Scripts (Self-hosted, pinned) -->
+  <script defer src="./vendor/gsap.min.js"></script>
+  <script defer src="./vendor/ScrollTrigger.min.js"></script>
+  <script defer src="./vendor/lenis.min.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>

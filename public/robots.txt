@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# IIMS PMIC 2026 — registration is an external Google Form; no user accounts.
+Sitemap: https://iimscollege.edu.np/pimc/sitemap.xml
