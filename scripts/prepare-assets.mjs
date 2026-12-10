@@ -208,7 +208,17 @@ export const SOCIALS = [
   fs.writeFileSync(path.join(jsDir, 'socials.js'), socialsModule, 'utf8');
 }
 
+function requirePath(p, what) {
+  if (!fs.existsSync(p)) {
+    console.error(`BUILD ERROR: required ${what} not found: ${p}`);
+    process.exit(1);
+  }
+}
+
 async function main() {
+  requirePath(path.join(ROOT, 'assets', 'logos'), 'source logos directory');
+  requirePath(path.join(ROOT, 'assets', 'logos', 'iims-college-logo.png'), 'source logo');
+  requirePath(path.join(ROOT, 'assets', 'logos', 'iec-esports-club-logo.png'), 'source logo');
   await prepareLogosAndFavicons();
   copyVendorLibs();
   copySelfHostedFonts();

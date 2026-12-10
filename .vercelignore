@@ -1,9 +1,6 @@
 node_modules/
-scripts/
 reference/
-assets/
 docs/
 tests/
 *.md
 .gitignore
-package-lock.json
