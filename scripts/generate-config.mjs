@@ -19,8 +19,6 @@ const DATES = {
 };
 
 const SOCIAL_HOST_ALLOWLIST = new Set([
-  'discord.gg',
-  'discord.com',
   'instagram.com',
   'www.instagram.com',
   'tiktok.com',
@@ -55,7 +53,7 @@ function main() {
   }
 
   const socials = {};
-  for (const [key, envKey] of [['discord','SOCIAL_DISCORD'],['instagram','SOCIAL_INSTAGRAM'],['tiktok','SOCIAL_TIKTOK'],['youtube','SOCIAL_YOUTUBE']]) {
+  for (const [key, envKey] of [['instagram','SOCIAL_INSTAGRAM'],['tiktok','SOCIAL_TIKTOK'],['youtube','SOCIAL_YOUTUBE']]) {
     const s = validateUrl(process.env[envKey] || '', SOCIAL_HOST_ALLOWLIST);
     if (!s.ok) {
       console.error(`generate-config: Invalid ${envKey}: ${s.reason}`);

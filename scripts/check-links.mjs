@@ -3,7 +3,7 @@
  *
  * Build-time outbound-link and asset check. Fails the build (exit 1) if:
  *   (a) any external <a href> points to a host outside the allowlist
- *       (4 social hosts, docs.google.com, forms.gle, google.com/maps, maps.app.goo.gl)
+ *       (3 social hosts, docs.google.com, forms.gle, google.com/maps, maps.app.goo.gl)
  *   (b) any target="_blank" link lacks rel="noopener noreferrer"
  *   (c) any page loads a script, stylesheet, font, icon or image from a remote host
  *       (everything must be self-hosted)
@@ -21,8 +21,6 @@ import path from 'node:path';
 const DEFAULT_DIR = path.join(process.cwd(), 'public');
 
 const ALLOWLIST = new Set([
-  'discord.gg',
-  'discord.com',
   'www.instagram.com',
   'instagram.com',
   'tiktok.com',

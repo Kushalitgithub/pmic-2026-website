@@ -1,9 +1,14 @@
 import { SOCIALS } from './socials.js';
+import { getRegistrationState } from './registration.js';
 
 // =========================================================
 // CONFIGURATION
 // =========================================================
-const REGISTRATION_URL = ''; // Set Google Form URL here, or serve via GET /api/config
+const CONFIG = {
+  REGISTRATION_URL: '', // Set Google Form URL here, or serve via GET /api/config
+  REGISTRATION_OPENS_AT: '2026-12-12T00:00:00+05:45',
+  REGISTRATION_CLOSES_AT: '2027-01-08T23:59:59+05:45'
+};
 const SHOW_GUESTS = false;   // Set true only when guest attendance is confirmed
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,11 +49,13 @@ function renderSocialSlots() {
   const heroSlot = document.querySelector('[data-social-slot="hero"]');
   const cardsSlot = document.querySelector('[data-social-slot="cards"]');
   const footerSlot = document.querySelector('[data-social-slot="footer"]');
+  const modalSlot = document.querySelector('[data-social-slot="modal"]');
 
   SOCIALS.forEach((social) => {
     if (navSlot) navSlot.appendChild(createIconLink(social));
     if (mobileSlot) mobileSlot.appendChild(createIconLink(social));
     if (heroSlot) heroSlot.appendChild(createIconLink(social));
+    if (modalSlot) modalSlot.appendChild(createIconLink(social));
 
     if (cardsSlot) {
       const card = document.createElement('article');
@@ -122,34 +129,128 @@ function renderSocialSlots() {
 }
 
 // =========================================================
-// REGISTRATION URL & GUESTS FLAG
+// REGISTRATION URL, STATUS & ACCESSIBLE MODAL
 // =========================================================
-function applyRegistrationUrl(url) {
-  const cleanUrl = typeof url === 'string' ? url.trim() : '';
-  const mainBtn = document.getElementById('main-register-btn');
-  const mainLink = document.getElementById('main-register-link');
+function updateRegistrationStatus() {
+  const statusLine = document.getElementById('reg-status-line');
+  if (!statusLine) return;
+  const info = getRegistrationState(Date.now(), CONFIG);
+  statusLine.textContent = info.statusLine;
+}
+
+function initRegistration() {
+  updateRegistrationStatus();
+  setInterval(updateRegistrationStatus, 60000);
+
+  const modal = document.getElementById('reg-modal');
+  const backdrop = document.getElementById('reg-modal-backdrop');
+  const closeBtn = document.getElementById('reg-modal-close');
+  const titleEl = document.getElementById('reg-modal-title');
+  const bodyEl = document.getElementById('reg-modal-body');
+  const subEl = document.getElementById('reg-modal-sub');
+  const countdownEl = document.getElementById('reg-modal-countdown');
   const ctas = document.querySelectorAll('[data-register-cta]');
 
-  if (cleanUrl) {
-    if (mainBtn) mainBtn.hidden = true;
-    if (mainLink) {
-      mainLink.href = cleanUrl;
-      mainLink.hidden = false;
-    }
-    ctas.forEach((el) => {
-      el.href = cleanUrl;
-      el.target = '_blank';
-      el.rel = 'noopener noreferrer';
-    });
-  } else {
-    if (mainBtn) mainBtn.hidden = false;
-    if (mainLink) mainLink.hidden = true;
+  let lastTrigger = null;
+  let countdownTimer = null;
+
+  function updateModalCountdown() {
+    if (!countdownEl || countdownEl.hidden) return;
+    const target = Date.parse(CONFIG.REGISTRATION_OPENS_AT);
+    const diff = Math.max(0, target - Date.now());
+    const pad = (n) => String(n).padStart(2, '0');
+
+    const d = countdownEl.querySelector('[data-modal-unit="days"]');
+    const h = countdownEl.querySelector('[data-modal-unit="hours"]');
+    const m = countdownEl.querySelector('[data-modal-unit="mins"]');
+    const s = countdownEl.querySelector('[data-modal-unit="secs"]');
+
+    if (d) d.textContent = pad(Math.floor(diff / 86400000));
+    if (h) h.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    if (m) m.textContent = pad(Math.floor((diff % 3600000) / 60000));
+    if (s) s.textContent = pad(Math.floor((diff % 60000) / 1000));
   }
+
+  function getFocusableElements() {
+    if (!modal) return [];
+    return Array.from(
+      modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    );
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+    }
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  }
+
+  function openModal(info, triggerEl) {
+    if (!modal) return;
+    lastTrigger = triggerEl || document.activeElement;
+    if (titleEl) titleEl.textContent = info.modalTitle;
+    if (bodyEl) bodyEl.textContent = info.modalBody;
+    if (subEl) subEl.textContent = info.modalSub;
+
+    if (countdownEl) {
+      countdownEl.hidden = !info.showCountdown;
+      if (info.showCountdown) {
+        updateModalCountdown();
+        if (countdownTimer) clearInterval(countdownTimer);
+        countdownTimer = setInterval(updateModalCountdown, 1000);
+      }
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+
+  ctas.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const info = getRegistrationState(Date.now(), CONFIG);
+      updateRegistrationStatus();
+      if (info.state === 'open-ready' && info.openUrl) {
+        window.open(info.openUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        openModal(info, e.currentTarget);
+      }
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = getFocusableElements();
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 }
 
 async function initConfig() {
-  applyRegistrationUrl(REGISTRATION_URL);
-
   const guestsSection = document.getElementById('guests');
   if (guestsSection) {
     guestsSection.hidden = !SHOW_GUESTS;
@@ -160,7 +261,8 @@ async function initConfig() {
     if (res.ok) {
       const data = await res.json();
       if (data && data.registrationUrl) {
-        applyRegistrationUrl(data.registrationUrl);
+        CONFIG.REGISTRATION_URL = data.registrationUrl;
+        updateRegistrationStatus();
       }
     }
   } catch {
@@ -204,7 +306,7 @@ function initCountdowns() {
 }
 
 // =========================================================
-// MOBILE MENU & FLOATING DISCORD PILL
+// MOBILE MENU
 // =========================================================
 function initNavigation() {
   const toggleBtn = document.getElementById('nav-toggle');
@@ -243,25 +345,6 @@ function initNavigation() {
       closeMenu();
     }
   });
-
-  // Floating Discord pill: hide on scroll down, show on scroll up
-  const pill = document.getElementById('floating-discord');
-  if (pill) {
-    let lastY = window.scrollY;
-    window.addEventListener(
-      'scroll',
-      () => {
-        const currentY = window.scrollY;
-        if (currentY > lastY && currentY > 180) {
-          pill.classList.add('is-hidden');
-        } else {
-          pill.classList.remove('is-hidden');
-        }
-        lastY = currentY;
-      },
-      { passive: true }
-    );
-  }
 }
 
 // =========================================================
@@ -557,6 +640,7 @@ function initAnimations() {
 // =========================================================
 document.addEventListener('DOMContentLoaded', () => {
   renderSocialSlots();
+  initRegistration();
   initConfig();
   initCountdowns();
   initNavigation();

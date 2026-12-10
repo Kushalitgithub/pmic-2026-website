@@ -70,7 +70,7 @@
 
       <div class="nav-actions">
         <div class="nav-socials" data-social-slot="nav" aria-label="Social Media Links"></div>
-        <a href="#registration" class="btn btn--primary" data-register-cta>REGISTER NOW</a>
+        <button type="button" class="btn btn--primary" data-register-cta>REGISTER NOW</button>
       </div>
 
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu"
@@ -122,7 +122,7 @@
 
     <div class="mobile-menu__bottom">
       <div class="mobile-menu__socials" data-social-slot="mobile-menu"></div>
-      <a href="#registration" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</a>
+      <button type="button" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</button>
     </div>
   </div>
 
@@ -223,7 +223,7 @@
           </div>
 
           <div class="hero__ctas">
-            <a href="#registration" class="btn btn--primary btn--lg" data-register-cta>Register Now</a>
+            <button type="button" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</button>
             <a href="#format" class="btn btn--secondary btn--lg">View Format</a>
           </div>
 
@@ -563,7 +563,7 @@
             <article class="timeline-item hud-card">
               <div class="timeline-item__date">Jan 13</div>
               <h3 class="timeline-item__title">Bracket Reveal</h3>
-              <p class="timeline-item__desc">Official groups and Round 1 schedules published on Discord &amp; Instagram.
+              <p class="timeline-item__desc">Official groups and Round 1 schedules published on Instagram &amp; YouTube.
               </p>
             </article>
 
@@ -621,9 +621,8 @@
             <li class="reg-step">
               <span class="reg-step__num">04</span>
               <div>
-                <h3>Join Discord for Room IDs &amp; Brackets</h3>
-                <p>All match check-ins, bracket reveals (Jan 13), and lobby room IDs are coordinated on our official
-                  Discord.</p>
+                <h3>Receive Your Invite &amp; Bracket</h3>
+                <p>After registering, you'll receive the private community server invite, bracket reveal (Jan 13), and lobby room IDs with your confirmation.</p>
               </div>
             </li>
           </ol>
@@ -639,29 +638,28 @@
               Compete for the <strong>NPR 5,50,000</strong> prize pool across 512 slots. Registration closes January 8,
               2027.
             </p>
+            <p class="reg-status-line" id="reg-status-line" aria-live="polite">Opens Dec 12, 2026</p>
             <div>
-              <button type="button" class="btn btn--primary btn--lg" id="main-register-btn" disabled
-                aria-disabled="true">Registration opens Dec 12</button>
-              <a href="#" class="btn btn--primary btn--lg" id="main-register-link" target="_blank"
-                rel="noopener noreferrer" hidden>Register Your Team</a>
+              <button type="button" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</button>
             </div>
             <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
-              Need help forming a squad or verifying eligibility? Ask in the <a href="https://discord.gg/95tUESzMg"
+              Need help forming a squad or verifying eligibility? Follow <a href="https://www.instagram.com/iims_esports_club"
                 target="_blank" rel="noopener noreferrer"
-                style="color: var(--accent-amber); text-decoration: underline;">IEC Discord Server</a>.
+                style="color: var(--accent-amber); text-decoration: underline;">@iims_esports_club</a> on Instagram or email <a href="mailto:esportsclub@iimscollege.edu.np"
+                style="color: var(--accent-amber); text-decoration: underline;">esportsclub@iimscollege.edu.np</a>.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. JOIN THE COMMUNITY -->
+    <!-- 7. FOLLOW THE ACTION -->
     <section class="section section--surface" id="community">
       <div class="container">
-        <span class="section-kicker">05 // Squad Invite Lobby</span>
-        <h2 class="section-title">Join the Community</h2>
-        <p class="section-lead">Connect with IIMS eSports Club for live match updates, team-finding, highlights, and the
-          Grand Final broadcast.</p>
+        <span class="section-kicker">05 // Official Channels</span>
+        <h2 class="section-title">Follow the Action</h2>
+        <p class="section-lead">Follow IIMS eSports Club on Instagram, TikTok, and YouTube for live match updates,
+          highlights, and the Grand Final broadcast.</p>
         <div class="squad-grid" data-social-slot="cards"></div>
       </div>
     </section>
@@ -841,13 +839,29 @@
               </svg>
             </button>
             <div class="faq-panel" id="faq-6" role="region" aria-labelledby="faq-btn-6" hidden>
-              Join our official <a href="https://discord.gg/95tUESzMg" target="_blank" rel="noopener noreferrer"
-                style="color: var(--accent-amber); text-decoration: underline;">Discord</a> for match updates,
-              team-finding, and support, and follow <a href="https://www.instagram.com/iims_esports_club"
-                target="_blank" rel="noopener noreferrer"
-                style="color: var(--accent-amber); text-decoration: underline;">@iims_esports_club</a> on Instagram. You
-              can also email <a href="mailto:esportsclub@iimscollege.edu.np"
+              Follow us on <a href="https://www.instagram.com/iims_esports_club" target="_blank"
+                rel="noopener noreferrer"
+                style="color: var(--accent-amber); text-decoration: underline;">Instagram</a>, <a
+                href="https://www.tiktok.com/@iims_esports_club" target="_blank" rel="noopener noreferrer"
+                style="color: var(--accent-amber); text-decoration: underline;">TikTok</a>, and <a
+                href="https://www.youtube.com/@IIMSEsportsClub" target="_blank" rel="noopener noreferrer"
+                style="color: var(--accent-amber); text-decoration: underline;">YouTube</a> for match updates,
+              brackets, and broadcasts. You can also email <a href="mailto:esportsclub@iimscollege.edu.np"
                 style="color: var(--accent-amber); text-decoration: underline;">esportsclub@iimscollege.edu.np</a>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-7" id="faq-btn-7">
+              <span>How do I join the community server?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-7" role="region" aria-labelledby="faq-btn-7" hidden>
+              After you register, you'll receive the community invite link with your registration confirmation.
             </div>
           </div>
         </div>
@@ -899,20 +913,35 @@
       </div>
 
       <p class="footer-disclaimer">
-        IIMS PMIC 2026 is an independent college event organized by the IIMS eSports Club
+        IIMS PMIC 2026 is an independent college event and is not affiliated with or endorsed by KRAFTON, Inc. or PUBG Studios. PUBG and PUBG: BATTLEGROUNDS are trademarks of their respective owners. Instagram, TikTok and YouTube are trademarks of their respective owners.
       </p>
     </div>
   </footer>
 
-  <!-- Mobile Floating Discord Pill -->
-  <a href="https://discord.gg/95tUESzMg" target="_blank" rel="noopener noreferrer" class="floating-discord"
-    id="floating-discord" aria-label="Join our Discord (opens in a new tab)">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z" />
-    </svg>
-    <span>Join Discord</span>
-  </a>
+  <!-- Accessible Registration Status Modal -->
+  <div class="reg-modal" id="reg-modal" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title" hidden>
+    <div class="reg-modal__backdrop" id="reg-modal-backdrop"></div>
+    <div class="reg-modal__dialog hud-card">
+      <div class="reg-modal__header">
+        <h2 class="reg-modal__title" id="reg-modal-title">Registration Status</h2>
+        <button type="button" class="reg-modal__close" id="reg-modal-close" aria-label="Close dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="reg-modal__body" id="reg-modal-body"></p>
+      <div class="reg-modal__countdown" id="reg-modal-countdown" hidden>
+        <div class="timer-unit"><span class="timer-unit__val" data-modal-unit="days">00</span><span class="timer-unit__lbl">Days</span></div>
+        <div class="timer-unit"><span class="timer-unit__val" data-modal-unit="hours">00</span><span class="timer-unit__lbl">Hours</span></div>
+        <div class="timer-unit"><span class="timer-unit__val" data-modal-unit="mins">00</span><span class="timer-unit__lbl">Mins</span></div>
+        <div class="timer-unit"><span class="timer-unit__val" data-modal-unit="secs">00</span><span class="timer-unit__lbl">Secs</span></div>
+      </div>
+      <p class="reg-modal__sub" id="reg-modal-sub">Follow us on Instagram, TikTok and YouTube for updates.</p>
+      <div class="reg-modal__socials" data-social-slot="modal"></div>
+    </div>
+  </div>
 
   <!-- Vendor Scripts (Self-hosted, pinned) -->
   <script defer src="./vendor/gsap.min.js"></script>

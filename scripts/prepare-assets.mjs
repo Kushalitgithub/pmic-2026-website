@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
-import { siDiscord, siInstagram, siTiktok, siYoutube } from 'simple-icons';
+import { siInstagram, siTiktok, siYoutube } from 'simple-icons';
 
 const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, 'public');
@@ -136,7 +136,6 @@ function generateSocialSpriteAndData() {
   ensureDir(iconsDir);
 
   const icons = [
-    { id: 'icon-discord', icon: siDiscord },
     { id: 'icon-instagram', icon: siInstagram },
     { id: 'icon-tiktok', icon: siTiktok },
     { id: 'icon-youtube', icon: siYoutube }
@@ -155,18 +154,6 @@ function generateSocialSpriteAndData() {
 
   const socialsModule = `// Single source of truth for IIMS eSports Club social links & Simple-Icons SVG paths
 export const SOCIALS = [
-  {
-    id: 'discord',
-    name: 'Discord',
-    handle: 'discord.gg/95tUESzMg',
-    url: 'https://discord.gg/95tUESzMg',
-    ariaLabel: 'IIMS eSports Club on Discord (opens in a new tab)',
-    roleTitle: 'SQUAD LOBBY & SUPPORT',
-    description: 'Join our Discord for updates, team-finding, match room IDs, and support.',
-    cta: 'Join Discord',
-    featured: true,
-    path: '${siDiscord.path}'
-  },
   {
     id: 'instagram',
     name: 'Instagram',

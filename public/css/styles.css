@@ -273,14 +273,6 @@ button {
   fill: currentColor;
 }
 
-.social-link[data-platform="discord"]:hover,
-.social-link[data-platform="discord"]:focus-visible {
-  color: #5865F2;
-  border-color: rgba(88, 101, 242, 0.6);
-  background: rgba(88, 101, 242, 0.12);
-  transform: translateY(-2px);
-}
-
 .social-link[data-platform="instagram"]:hover,
 .social-link[data-platform="instagram"]:focus-visible {
   color: #E4405F;
@@ -1404,23 +1396,17 @@ button {
 }
 
 /* =========================================================
-   7. JOIN THE COMMUNITY (SQUAD INVITE LOBBY)
+   7. FOLLOW THE ACTION (3-CARD SOCIAL LOBBY)
 ========================================================= */
 .squad-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 20px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .squad-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1100px) {
-  .squad-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -1435,11 +1421,6 @@ button {
 .squad-card:hover {
   transform: translateY(-4px);
   border-color: var(--border-hud);
-}
-
-.squad-card--featured {
-  border-color: rgba(88, 101, 242, 0.55);
-  background: linear-gradient(160deg, rgba(88, 101, 242, 0.14), var(--bg-elevated) 60%);
 }
 
 .squad-card__head {
@@ -1615,45 +1596,116 @@ button {
   line-height: 1.6;
 }
 
-/* Mobile Floating Discord Pill */
-.floating-discord {
-  position: fixed;
-  left: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  z-index: 900;
+/* Registration Status Line & Accessible Modal */
+.reg-status-line {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
-  background: #5865F2;
-  color: #FFFFFF;
   font-family: var(--font-tech);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  color: var(--accent-amber);
+  margin: 0;
 }
 
-.floating-discord svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
+.reg-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  padding: 16px;
 }
 
-.floating-discord.is-hidden {
-  transform: translateY(120%);
-  opacity: 0;
-  pointer-events: none;
+.reg-modal[hidden] {
+  display: none;
 }
 
-@media (min-width: 1100px) {
-  .floating-discord {
-    display: none;
-  }
+.reg-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 7, 9, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.reg-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hud);
+  padding: clamp(22px, 4vw, 32px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.reg-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.reg-modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 1.85rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.reg-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  clip-path: var(--clip-btn);
+  flex-shrink: 0;
+}
+
+.reg-modal__close:hover,
+.reg-modal__close:focus-visible {
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+.reg-modal__body {
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+}
+
+.reg-modal__sub {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 18px;
+}
+
+.reg-modal__countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.reg-modal__countdown[hidden] {
+  display: none;
+}
+
+.reg-modal__socials {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
 /* Reduced Motion */

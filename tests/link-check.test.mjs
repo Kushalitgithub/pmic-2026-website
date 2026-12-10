@@ -7,7 +7,7 @@ describe('checkFileContent', () => {
 <html>
 <link rel="stylesheet" href="css/styles.css">
 <script defer src="js/main.js"></script>
-<a href="https://discord.gg/95tUESzMg" target="_blank" rel="noopener noreferrer">Discord</a>
+<a href="https://www.instagram.com/iims_esports_club" target="_blank" rel="noopener noreferrer">Instagram</a>
 <a href="https://forms.gle/x" target="_blank" rel="noopener noreferrer">Register</a>
 </html>`;
     expect(checkFileContent(content)).toEqual([]);
@@ -21,10 +21,17 @@ describe('checkFileContent', () => {
   });
 
   it('fails on target="_blank" without rel="noopener noreferrer"', () => {
-    const content = '<a href="https://discord.gg/95tUESzMg" target="_blank">Discord</a>';
+    const content = '<a href="https://www.instagram.com/iims_esports_club" target="_blank">Instagram</a>';
     const problems = checkFileContent(content);
     expect(problems.length).toBeGreaterThan(0);
     expect(problems[0]).toContain('noopener noreferrer');
+  });
+
+  it('fails on discord.gg links (disallowed host)', () => {
+    const content = '<a href="https://discord.gg/example" target="_blank" rel="noopener noreferrer">Community</a>';
+    const problems = checkFileContent(content);
+    expect(problems.length).toBeGreaterThan(0);
+    expect(problems[0]).toContain('discord.gg');
   });
 
   it('fails on remote script asset', () => {

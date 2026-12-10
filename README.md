@@ -42,14 +42,14 @@ Registration is an external Google Form linked from a button — there is **no b
 ## Configuration
 
 ### Set `REGISTRATION_URL`
-Registration is an external Google Form. Set `REGISTRATION_URL` to your form link (must be `https://` on `docs.google.com` or `forms.gle`). When empty, the registration CTA shows a disabled "Registration opens Dec 12" button.
+Registration is an external Google Form. Set `REGISTRATION_URL` to your form link (must be `https://` on `docs.google.com` or `forms.gle`). Every "REGISTER NOW" button stays enabled and evaluates the Nepal time window (`2026-12-12T00:00:00+05:45` to `2027-01-08T23:59:59+05:45`): before open, after close, or when `REGISTRATION_URL` is empty/invalid, clicking opens an accessible status modal.
 
 You can inject it at build time via `scripts/prepare-assets.mjs` or serve a `config.json` at build time (see deployment option b below). The frontend in `public/js/main.js` reads it from `/api/config` (server) or `config.json` (static).
 
 ### Edit social links
 All social links, handles, and Simple-Icons SVG paths are centralized in `public/js/socials.js`. Update the `SOCIALS` array there to update nav, hero, community cards, and footer everywhere at once.
 
-Allowed hosts (enforced by `scripts/check-links.mjs`): discord.gg, discord.com, instagram.com, www.instagram.com, tiktok.com, www.tiktok.com, youtube.com, www.youtube.com, docs.google.com, forms.gle, google.com/maps, maps.app.goo.gl.
+Allowed hosts (enforced by `scripts/check-links.mjs`): instagram.com, www.instagram.com, tiktok.com, www.tiktok.com, youtube.com, www.youtube.com, docs.google.com, forms.gle, google.com/maps, maps.app.goo.gl.
 
 ### Toggle the Guests section
 The `#guests` section is hidden by default because influencer attendance is not yet confirmed. Set `SHOW_GUESTS = true` in `public/js/main.js` only when confirmed, and add guest cards inside `<section id="guests">`.
