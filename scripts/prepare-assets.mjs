@@ -18,8 +18,8 @@ async function prepareLogosAndFavicons() {
   ensureDir(destLogos);
   ensureDir(destIcons);
 
-  const logoFiles = ['iims-college-logo.png', 'iec-esports-club-logo.png'];
-  for (const file of logoFiles) {
+  const smallLogos = ['iims-college-logo.png', 'iec-esports-club-logo.png'];
+  for (const file of smallLogos) {
     const src = path.join(srcLogos, file);
     const dest = path.join(destLogos, file);
     fs.copyFileSync(src, dest);
@@ -29,14 +29,31 @@ async function prepareLogosAndFavicons() {
     await sharp(src).avif({ quality: 80 }).toFile(path.join(destLogos, `${base}.avif`));
   }
 
-  // Derive favicon sizes from IEC logo on dark #0A0B0E square canvas with padding
+  const pmicSrc = path.join(srcLogos, 'pmic-3-logo-white-nobg.png');
+  const pmicBase = 'pmic-3-logo-white-nobg';
+
+  // Responsive 520px (hero / footer) and 260px (small / modal / registration) variants with alpha transparency
+  await sharp(pmicSrc).resize(520, 520, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png({ compressionLevel: 9 }).toFile(path.join(destLogos, `${pmicBase}.png`));
+  await sharp(pmicSrc).resize(520, 520, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(destLogos, `${pmicBase}.webp`));
+  await sharp(pmicSrc).resize(520, 520, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .avif({ quality: 80 }).toFile(path.join(destLogos, `${pmicBase}.avif`));
+
+  await sharp(pmicSrc).resize(260, 260, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png({ compressionLevel: 9 }).toFile(path.join(destLogos, `${pmicBase}-sm.png`));
+  await sharp(pmicSrc).resize(260, 260, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(destLogos, `${pmicBase}-sm.webp`));
+  await sharp(pmicSrc).resize(260, 260, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .avif({ quality: 80 }).toFile(path.join(destLogos, `${pmicBase}-sm.avif`));
+
+  // Derive favicon sizes from IEC logo on dark #0A0B0E square canvas with padding (crisp at 32px)
   const iecPath = path.join(srcLogos, 'iec-esports-club-logo.png');
   const sizes = [
     { name: 'favicon-16x16.png', size: 16, pad: 2 },
     { name: 'favicon-32x32.png', size: 32, pad: 4 },
     { name: 'apple-touch-icon.png', size: 180, pad: 24 },
-    { name: 'icon-192.png', size: 192, pad: 24 },
-    { name: 'icon-512.png', size: 512, pad: 64 }
+    { name: 'icon-192.png', size: 192, pad: 24 }
   ];
 
   for (const { name, size, pad } of sizes) {
@@ -58,13 +75,17 @@ async function prepareLogosAndFavicons() {
       .toFile(path.join(destIcons, name));
   }
 
-  // Generate OG Image (1200x630) using both official logos
+  // Generate OG Image (1200x630) featuring PMIC 3.0 white nobg logo + small IIMS and IEC logos
   const iimsPath = path.join(srcLogos, 'iims-college-logo.png');
+  const pmicPath = path.join(srcLogos, 'pmic-3-logo-white-nobg.png');
+  const pmicOg = await sharp(pmicPath)
+    .resize(360, 360, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .toBuffer();
   const iecOg = await sharp(iecPath)
-    .resize(260, 260, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .resize(96, 96, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .toBuffer();
   const iimsOg = await sharp(iimsPath)
-    .resize(340, 180, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .resize(170, 90, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .toBuffer();
 
   const ogSvgOverlay = Buffer.from(`
@@ -79,17 +100,18 @@ async function prepareLogosAndFavicons() {
       <rect width="1200" height="630" fill="url(#bg)"/>
       <polygon points="0,0 1200,0 1200,8 0,8" fill="#F2A900"/>
       <polygon points="820,0 1200,0 1200,630 680,630" fill="#F2A900" opacity="0.08"/>
-      <text x="90" y="340" font-family="sans-serif" font-weight="900" font-size="78" fill="#FFFFFF" letter-spacing="2">IIMS PMIC 2026</text>
-      <text x="90" y="405" font-family="sans-serif" font-weight="700" font-size="30" fill="#F2A900" letter-spacing="3">PUBG MOBILE INTER-COLLEGE CHAMPIONSHIP</text>
-      <text x="90" y="475" font-family="sans-serif" font-weight="600" font-size="24" fill="#A1A7B5">512 TEAMS  •  2,048 PLAYERS  •  NPR 5,50,000 PRIZE POOL  •  JAN 30 GRAND FINAL</text>
-      <text x="90" y="555" font-family="sans-serif" font-weight="600" font-size="20" fill="#6B7280">HOSTED BY IIMS COLLEGE, KATHMANDU  |  PRESENTED BY IIMS ESPORTS CLUB</text>
+      <text x="80" y="290" font-family="sans-serif" font-weight="900" font-size="74" fill="#FFFFFF" letter-spacing="2">IIMS PMIC 2026</text>
+      <text x="80" y="355" font-family="sans-serif" font-weight="700" font-size="28" fill="#F2A900" letter-spacing="3">PUBG MOBILE INTER-COLLEGE CHAMPIONSHIP</text>
+      <text x="80" y="425" font-family="sans-serif" font-weight="600" font-size="22" fill="#A1A7B5">NPR 5,00,000 PRIZE POOL  •  NPR 3,000 / TEAM  •  130 MATCHES</text>
+      <text x="80" y="535" font-family="sans-serif" font-weight="600" font-size="20" fill="#6B7280">HOSTED BY IIMS COLLEGE, KATHMANDU  |  PRESENTED BY IIMS ESPORTS CLUB</text>
     </svg>
   `);
 
   await sharp(ogSvgOverlay)
     .composite([
-      { input: iimsOg, top: 80, left: 90 },
-      { input: iecOg, top: 60, left: 490 }
+      { input: iimsOg, top: 72, left: 80 },
+      { input: iecOg, top: 68, left: 280 },
+      { input: pmicOg, top: 135, left: 775 }
     ])
     .png()
     .toFile(path.join(destIcons, 'og-image.png'));

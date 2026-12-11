@@ -5,7 +5,7 @@ import { getRegistrationState } from './registration.js';
 // CONFIGURATION
 // =========================================================
 const CONFIG = {
-  REGISTRATION_URL: '', // Set Google Form URL here, or serve via GET /api/config
+  REGISTRATION_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSc-RnpibOHiNFFlaktzTLnjgTgvLwHWd7xun2JFv1wM_j9c5w/viewform?usp=publish-editor',
   REGISTRATION_OPENS_AT: '2026-12-12T00:00:00+05:45',
   REGISTRATION_CLOSES_AT: '2027-01-08T23:59:59+05:45'
 };
@@ -132,10 +132,26 @@ function renderSocialSlots() {
 // REGISTRATION URL, STATUS & ACCESSIBLE MODAL
 // =========================================================
 function updateRegistrationStatus() {
-  const statusLine = document.getElementById('reg-status-line');
-  if (!statusLine) return;
   const info = getRegistrationState(Date.now(), CONFIG);
-  statusLine.textContent = info.statusLine;
+  const statusLine = document.getElementById('reg-status-line');
+  if (statusLine) {
+    statusLine.textContent = info.statusLine;
+  }
+
+  const ctas = document.querySelectorAll('[data-register-cta]');
+  ctas.forEach((el) => {
+    if (info.openUrl) {
+      el.setAttribute('href', info.openUrl);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      el.setAttribute('href', '#registration');
+      el.removeAttribute('target');
+      el.removeAttribute('rel');
+    }
+  });
+
+  return info;
 }
 
 function initRegistration() {
@@ -214,11 +230,9 @@ function initRegistration() {
 
   ctas.forEach((btn) => {
     btn.addEventListener('click', (e) => {
-      const info = getRegistrationState(Date.now(), CONFIG);
-      updateRegistrationStatus();
-      if (info.state === 'open-ready' && info.openUrl) {
-        window.open(info.openUrl, '_blank', 'noopener,noreferrer');
-      } else {
+      const info = updateRegistrationStatus();
+      if (!info.openUrl) {
+        e.preventDefault();
         openModal(info, e.currentTarget);
       }
     });
@@ -369,12 +383,11 @@ function initFaq() {
 // SAFE-ZONE INTERACTIVE STAGES
 // =========================================================
 const ZONE_STAGES = [
-  { count: '512', stage: 'Round 1 · 32 Groups', scale: 1.0, cardStep: 0 },
-  { count: '128', stage: 'Round 2 · 8 Groups', scale: 0.84, cardStep: 1 },
-  { count: '64', stage: 'Round 3 · 4 Groups', scale: 0.7, cardStep: 2 },
-  { count: '32', stage: 'Round 4 · 2 Groups', scale: 0.56, cardStep: 3 },
-  { count: '16', stage: 'Grand Final · 1 Group', scale: 0.44, cardStep: 4 },
-  { count: '1', stage: '1 CHAMPION', scale: 0.34, cardStep: 4 }
+  { count: 'ALL TEAMS', stage: 'Round 1 · 25 Groups', scale: 1.0, cardStep: 0 },
+  { count: '100', stage: 'Round 2 · 4 Groups', scale: 0.8, cardStep: 1 },
+  { count: '32', stage: 'Round 3 · 2 Groups', scale: 0.62, cardStep: 2 },
+  { count: '16', stage: 'Grand Final · 1 Group', scale: 0.46, cardStep: 3 },
+  { count: '1', stage: '1 CHAMPION', scale: 0.34, cardStep: 3 }
 ];
 
 function setZoneStage(index) {
@@ -588,12 +601,11 @@ function initAnimations() {
   // Safe-Zone Scroll Sync (sticky left column + right-column round cards)
   const cardsCol = document.getElementById('rounds-cards-col');
   function updateZoneFromProgress(progress) {
-    if (progress <= 0.16) setZoneStage(0);
-    else if (progress <= 0.34) setZoneStage(1);
-    else if (progress <= 0.52) setZoneStage(2);
-    else if (progress <= 0.70) setZoneStage(3);
-    else if (progress <= 0.88) setZoneStage(4);
-    else setZoneStage(5);
+    if (progress <= 0.22) setZoneStage(0);
+    else if (progress <= 0.44) setZoneStage(1);
+    else if (progress <= 0.66) setZoneStage(2);
+    else if (progress <= 0.86) setZoneStage(3);
+    else setZoneStage(4);
   }
 
   if (cardsCol) {

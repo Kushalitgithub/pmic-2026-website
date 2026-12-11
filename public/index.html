@@ -8,14 +8,14 @@
     content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self';">
   <title>IIMS PMIC 2026 — IIMS PUBG Mobile Inter-College Championship</title>
   <meta name="description"
-    content="IIMS PUBG Mobile Inter-College Championship 2026. 512 teams, 2,048 players, NPR 5,50,000 prize pool. Hosted by IIMS College, Kathmandu and presented by IIMS eSports Club.">
+    content="IIMS PUBG Mobile Inter-College Championship 2026. 130 matches, NPR 5,00,000 prize pool, NPR 3,000 entry fee per team. Hosted by IIMS College, Kathmandu and presented by IIMS eSports Club.">
   <meta name="theme-color" content="#0A0B0E">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="IIMS PMIC 2026 — IIMS PUBG Mobile Inter-College Championship">
   <meta property="og:description"
-    content="512 teams · 2,048 players · NPR 5,50,000 prize pool · Live Grand Final Jan 30 at IIMS College, Kathmandu.">
+    content="NPR 5,00,000 prize pool · NPR 3,000 per team · 130 matches · Live Grand Final Jan 30 at IIMS College, Kathmandu.">
   <meta property="og:image" content="./assets/icons/og-image.png">
 
   <!-- Favicons derived from IEC Logo -->
@@ -70,7 +70,7 @@
 
       <div class="nav-actions">
         <div class="nav-socials" data-social-slot="nav" aria-label="Social Media Links"></div>
-        <button type="button" class="btn btn--primary" data-register-cta>REGISTER NOW</button>
+        <a href="#registration" class="btn btn--primary" data-register-cta>REGISTER NOW</a>
       </div>
 
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu"
@@ -122,7 +122,7 @@
 
     <div class="mobile-menu__bottom">
       <div class="mobile-menu__socials" data-social-slot="mobile-menu"></div>
-      <button type="button" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</button>
+      <a href="#registration" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</a>
     </div>
   </div>
 
@@ -187,24 +187,12 @@
 
       <div class="container hero__content">
         <div class="hero__left">
-          <div class="hero__eyebrow">
-            <div class="brand-logos">
-              <picture>
-                <source srcset="./assets/logos/iims-college-logo.webp" type="image/webp">
-                <img src="./assets/logos/iims-college-logo.png" alt="IIMS College" width="174" height="94"
-                  class="brand-logo--iims">
-              </picture>
-              <span class="brand-divider" aria-hidden="true"></span>
-              <picture>
-                <source srcset="./assets/logos/iec-esports-club-logo.webp" type="image/webp">
-                <img src="./assets/logos/iec-esports-club-logo.png" alt="IIMS eSports Club" width="80" height="94"
-                  class="brand-logo--iec">
-              </picture>
-            </div>
-            <span class="hero__badge">
-              <span class="hero__badge-full">National Inter-College Championship</span>
-              <span class="hero__badge-short">National Championship 2026</span>
-            </span>
+          <div class="hero__logo-wrap">
+            <picture>
+              <source srcset="./assets/logos/pmic-3-logo-white-nobg.avif 520w, ./assets/logos/pmic-3-logo-white-nobg-sm.avif 260w" sizes="(max-width: 767px) 110px, 160px" type="image/avif">
+              <source srcset="./assets/logos/pmic-3-logo-white-nobg.webp 520w, ./assets/logos/pmic-3-logo-white-nobg-sm.webp 260w" sizes="(max-width: 767px) 110px, 160px" type="image/webp">
+              <img src="./assets/logos/pmic-3-logo-white-nobg.png" alt="IIMS PMIC 3.0 logo" width="520" height="520" class="hero__event-logo">
+            </picture>
           </div>
 
           <h1 class="hero__headline">
@@ -216,14 +204,17 @@
           <p class="hero__subtitle">IIMS PUBG Mobile Inter-College Championship 2026</p>
 
           <div class="hero__chips" aria-label="Tournament Key Stats">
-            <div class="stat-chip"><strong>512</strong> Teams</div>
-            <div class="stat-chip"><strong>2,048</strong> Players</div>
-            <div class="stat-chip"><strong>NPR 5,50,000</strong> Prize Pool</div>
+            <div class="stat-chip stat-chip--prize">
+              <span><strong>NPR 5,00,000</strong> Prize Pool</span>
+              <span class="stat-chip__sub">NPR 4,00,000 cash + NPR 1,00,000 gadget gifts</span>
+            </div>
+            <div class="stat-chip"><strong>NPR 3,000</strong> Per Team</div>
+            <div class="stat-chip"><strong>130</strong> Matches</div>
             <div class="stat-chip"><strong>30 JAN</strong> Grand Final</div>
           </div>
 
           <div class="hero__ctas">
-            <button type="button" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</button>
+            <a href="#registration" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</a>
             <a href="#format" class="btn btn--secondary btn--lg">View Format</a>
           </div>
 
@@ -273,23 +264,24 @@
       <!-- Kill-Feed Announcement Ticker -->
       <div class="kill-feed" aria-label="Tournament Announcements">
         <div class="kill-feed__track">
-          <span class="kill-feed__item"><span class="kill-feed__tag kill-feed__tag--amber">DROP</span> 512 Squads · 128
-            Colleges Targeted Across Nepal</span>
-          <span class="kill-feed__item"><span class="kill-feed__tag">PRIZE</span> NPR 5,50,000 Total Prize Pool</span>
-          <span class="kill-feed__item"><span class="kill-feed__tag kill-feed__tag--amber">REG</span> Registration
-            Window: Dec 12, 2026 – Jan 8, 2027</span>
+          <span class="kill-feed__item"><span class="kill-feed__tag kill-feed__tag--amber">DROP</span> 128 Colleges
+            Targeted Across Nepal · 130 Total Matches</span>
+          <span class="kill-feed__item"><span class="kill-feed__tag">PRIZE</span> NPR 5,00,000 Prize Pool (NPR 4L Cash +
+            NPR 1L Gadget Gifts)</span>
+          <span class="kill-feed__item"><span class="kill-feed__tag kill-feed__tag--amber">REG</span> Entry Fee: NPR
+            3,000 / Team · Dec 12, 2026 – Jan 8, 2027</span>
           <span class="kill-feed__item"><span class="kill-feed__tag">FINAL</span> Live Grand Final: Jan 30, 2027 at IIMS
             College, Kathmandu</span>
           <span class="kill-feed__item"><span class="kill-feed__tag kill-feed__tag--amber">STREAM</span> Watch Live on
             @IIMSEsportsClub YouTube</span>
           <!-- Duplicate for seamless loop -->
           <span class="kill-feed__item" aria-hidden="true"><span
-              class="kill-feed__tag kill-feed__tag--amber">DROP</span> 512 Squads · 128 Colleges Targeted Across
-            Nepal</span>
-          <span class="kill-feed__item" aria-hidden="true"><span class="kill-feed__tag">PRIZE</span> NPR 5,50,000 Total
-            Prize Pool</span>
+              class="kill-feed__tag kill-feed__tag--amber">DROP</span> 128 Colleges Targeted Across Nepal · 130 Total
+            Matches</span>
+          <span class="kill-feed__item" aria-hidden="true"><span class="kill-feed__tag">PRIZE</span> NPR 5,00,000 Prize
+            Pool (NPR 4L Cash + NPR 1L Gadget Gifts)</span>
           <span class="kill-feed__item" aria-hidden="true"><span class="kill-feed__tag kill-feed__tag--amber">REG</span>
-            Registration Window: Dec 12, 2026 – Jan 8, 2027</span>
+            Entry Fee: NPR 3,000 / Team · Dec 12, 2026 – Jan 8, 2027</span>
           <span class="kill-feed__item" aria-hidden="true"><span class="kill-feed__tag">FINAL</span> Live Grand Final:
             Jan 30, 2027 at IIMS College, Kathmandu</span>
           <span class="kill-feed__item" aria-hidden="true"><span
@@ -308,14 +300,14 @@
           <div class="hud-card">
             <p class="section-lead" style="margin-bottom: 16px;">
               <strong>IIMS PMIC 2026</strong> (IIMS PUBG Mobile Inter-College Championship) is a national-level PUBG
-              Mobile tournament open to colleges across Nepal — bringing together <strong>512 teams</strong> and
-              <strong>2,048 players</strong> for four online qualifying rounds and a live on-site Grand Final.
+              Mobile tournament open to colleges across Nepal. Three online qualifying rounds, then a live Grand Final
+              at IIMS College with a YouTube livestream.
             </p>
             <p style="color: var(--text-secondary); margin: 0;">
               Presented by the <strong>IIMS eSports Club (IEC)</strong>, a student-led club of IIMS College formed in
               2026 by a nine-member founding team, and hosted at IIMS College in Kathmandu.
             </p>
-            <p class="about-motto">4 Online Qualifying Rounds + 1 Live Grand Final at IIMS College</p>
+            <p class="about-motto">3 Online Qualifying Rounds + 1 Live Grand Final at IIMS College</p>
           </div>
 
           <div class="about-stats">
@@ -324,12 +316,12 @@
               <div class="about-stat__label">Colleges Targeted</div>
             </div>
             <div class="hud-card">
-              <div class="about-stat__num">512</div>
-              <div class="about-stat__label">Teams at Capacity</div>
+              <div class="about-stat__num">130</div>
+              <div class="about-stat__label">Total Matches</div>
             </div>
             <div class="hud-card">
-              <div class="about-stat__num">2,048</div>
-              <div class="about-stat__label">Competing Players</div>
+              <div class="about-stat__num">NPR 5L</div>
+              <div class="about-stat__label">NPR 5,00,000 Prize Pool</div>
             </div>
             <div class="hud-card">
               <div class="about-stat__num">2026</div>
@@ -346,8 +338,8 @@
         <span class="section-kicker">02 // Tournament Path</span>
         <h2 class="section-title">Survive the Shrinking Safe Zone</h2>
         <p class="section-lead">
-          Every group features 16 teams (64 players) playing 4 to 6 matches per group. Only the top squads advance
-          through each phase from 512 teams down to 1 Champion.
+          Three online qualifying rounds, then the Grand Final on stage. Only the top squads advance until 16 teams
+          fight for the title across 130 total matches.
         </p>
 
         <div class="zone-layout" id="zone-pinned-scene">
@@ -356,18 +348,17 @@
               <div class="zone-radar__grid" aria-hidden="true"></div>
               <div class="zone-circle" id="zone-circle">
                 <div class="zone-circle__inner">
-                  <span class="zone-circle__count" id="zone-count">512</span>
-                  <span class="zone-circle__stage" id="zone-stage">Round 1 · 32 Groups</span>
+                  <span class="zone-circle__count" id="zone-count">ALL TEAMS</span>
+                  <span class="zone-circle__stage" id="zone-stage">Round 1 · 25 Groups</span>
                 </div>
               </div>
             </div>
             <div class="zone-steps" role="tablist" aria-label="Tournament Elimination Stages">
-              <button type="button" class="zone-step-btn is-active" data-zone-index="0">512</button>
-              <button type="button" class="zone-step-btn" data-zone-index="1">128</button>
-              <button type="button" class="zone-step-btn" data-zone-index="2">64</button>
-              <button type="button" class="zone-step-btn" data-zone-index="3">32</button>
-              <button type="button" class="zone-step-btn" data-zone-index="4">16</button>
-              <button type="button" class="zone-step-btn" data-zone-index="5">1 Champion</button>
+              <button type="button" class="zone-step-btn is-active" data-zone-index="0">ALL TEAMS</button>
+              <button type="button" class="zone-step-btn" data-zone-index="1">100</button>
+              <button type="button" class="zone-step-btn" data-zone-index="2">32</button>
+              <button type="button" class="zone-step-btn" data-zone-index="3">16</button>
+              <button type="button" class="zone-step-btn" data-zone-index="4">1 Champion</button>
             </div>
           </div>
 
@@ -375,69 +366,55 @@
             <article class="hud-card round-card" data-zone-step="0">
               <div class="round-card__head">
                 <strong>Round 1</strong>
-                <span class="round-card__date">Jan 14–17 · Online</span>
+                <span class="round-card__date">Jan 14–20 · Online</span>
               </div>
               <div class="round-card-meta">
-                <div><span>Teams In</span>512 (32 groups)</div>
-                <div><span>Matches</span>4 per group</div>
-                <div><span>Advancing</span>Top 4 each</div>
-                <div><span>Teams Out</span>128</div>
+                <div><span>Groups</span>25 groups (12–16 matches/day)</div>
+                <div><span>Matches / Group</span>4</div>
+                <div><span>Total Matches</span>100</div>
+                <div><span>Advancing</span>100 teams</div>
               </div>
             </article>
-            <div class="round-break-pill">Break day: January 18 (no games)</div>
+            <div class="round-break-pill">Break day: January 21 (no games)</div>
 
             <article class="hud-card round-card" data-zone-step="1">
               <div class="round-card__head">
                 <strong>Round 2</strong>
-                <span class="round-card__date">Jan 19–22 · Online</span>
+                <span class="round-card__date">Jan 22–25 · Online</span>
               </div>
               <div class="round-card-meta">
-                <div><span>Teams In</span>128 (8 groups)</div>
-                <div><span>Matches</span>4 per group</div>
-                <div><span>Advancing</span>Top 8 each</div>
-                <div><span>Teams Out</span>64</div>
-              </div>
-            </article>
-            <div class="round-break-pill">Break day: January 23 (no games)</div>
-
-            <article class="hud-card round-card" data-zone-step="2">
-              <div class="round-card__head">
-                <strong>Round 3</strong>
-                <span class="round-card__date">Jan 24–25 · Online</span>
-              </div>
-              <div class="round-card-meta">
-                <div><span>Teams In</span>64 (4 groups)</div>
-                <div><span>Matches</span>5 per group</div>
-                <div><span>Advancing</span>Top 8 each</div>
-                <div><span>Teams Out</span>32</div>
+                <div><span>Groups</span>4 groups of 25 (4 matches/day)</div>
+                <div><span>Matches / Group</span>4</div>
+                <div><span>Total Matches</span>16</div>
+                <div><span>Advancing</span>32 teams</div>
               </div>
             </article>
             <div class="round-break-pill">Break day: January 26 (no games)</div>
 
-            <article class="hud-card round-card" data-zone-step="3">
+            <article class="hud-card round-card" data-zone-step="2">
               <div class="round-card__head">
-                <strong>Round 4</strong>
+                <strong>Round 3</strong>
                 <span class="round-card__date">Jan 27–28 · Online</span>
               </div>
               <div class="round-card-meta">
-                <div><span>Teams In</span>32 (2 groups)</div>
-                <div><span>Matches</span>5 per group</div>
-                <div><span>Advancing</span>Top 8 each</div>
-                <div><span>Teams Out</span>16</div>
+                <div><span>Groups</span>2 groups of 16 (4 matches/day)</div>
+                <div><span>Matches / Group</span>4</div>
+                <div><span>Total Matches</span>8</div>
+                <div><span>Advancing</span>16 teams</div>
               </div>
             </article>
             <div class="round-break-pill">Break day: January 29 (no games)</div>
 
-            <article class="hud-card round-card round-card--final" data-zone-step="4">
+            <article class="hud-card round-card round-card--final" data-zone-step="3">
               <div class="round-card__head">
                 <strong>Grand Final</strong>
                 <span class="round-card__date">Jan 30 · On site at IIMS</span>
               </div>
               <div class="round-card-meta">
-                <div><span>Teams In</span>16 (1 group)</div>
+                <div><span>Teams</span>16 teams (1 group)</div>
                 <div><span>Matches</span>6 matches</div>
-                <div><span>Advancing</span>1 Champion</div>
-                <div><span>Prize Pool</span>NPR 5,50,000</div>
+                <div><span>Outcome</span>1 Champion</div>
+                <div><span>Prize Pool</span>NPR 5,00,000</div>
               </div>
             </article>
           </div>
@@ -445,87 +422,54 @@
 
         <!-- Full-Width Rounds Table (Desktop/Tablet >= 768px) -->
         <div class="rounds-table-block">
-          <h3 class="rounds-table-title">Full Stage Breakdown</h3>
+          <h3 class="rounds-table-title">Game Day Schedule · 130 matches (room cards) in total</h3>
           <div class="rounds-table-wrap">
             <table class="rounds-table">
               <thead>
                 <tr>
+                  <th>Date</th>
                   <th>Round</th>
-                  <th>Teams In</th>
                   <th>Groups</th>
-                  <th>Matches</th>
-                  <th>Advancing</th>
-                  <th>Teams Out</th>
-                  <th>Dates</th>
-                  <th>Where</th>
+                  <th>Matches per group</th>
+                  <th>Total matches</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
+                  <td>Jan 14–20</td>
                   <td><strong>Round 1</strong></td>
-                  <td>512</td>
-                  <td>32 groups</td>
+                  <td>25 groups (12–16 matches per day)</td>
                   <td>4</td>
-                  <td>Top 4 each</td>
-                  <td>128</td>
-                  <td>Jan 14–17</td>
-                  <td>Online</td>
-                </tr>
-                <tr class="is-break">
-                  <td colspan="8">Break day: January 18 (no games)</td>
+                  <td>100</td>
                 </tr>
                 <tr>
+                  <td>Jan 22–25</td>
                   <td><strong>Round 2</strong></td>
-                  <td>128</td>
-                  <td>8 groups</td>
+                  <td>4 groups of 25 (4 matches per day)</td>
                   <td>4</td>
-                  <td>Top 8 each</td>
-                  <td>64</td>
-                  <td>Jan 19–22</td>
-                  <td>Online</td>
-                </tr>
-                <tr class="is-break">
-                  <td colspan="8">Break day: January 23 (no games)</td>
-                </tr>
-                <tr>
-                  <td><strong>Round 3</strong></td>
-                  <td>64</td>
-                  <td>4 groups</td>
-                  <td>5</td>
-                  <td>Top 8 each</td>
-                  <td>32</td>
-                  <td>Jan 24–25</td>
-                  <td>Online</td>
-                </tr>
-                <tr class="is-break">
-                  <td colspan="8">Break day: January 26 (no games)</td>
-                </tr>
-                <tr>
-                  <td><strong>Round 4</strong></td>
-                  <td>32</td>
-                  <td>2 groups</td>
-                  <td>5</td>
-                  <td>Top 8 each</td>
                   <td>16</td>
-                  <td>Jan 27–28</td>
-                  <td>Online</td>
                 </tr>
-                <tr class="is-break">
-                  <td colspan="8">Break day: January 29 (no games)</td>
+                <tr>
+                  <td>Jan 27–28</td>
+                  <td><strong>Round 3</strong></td>
+                  <td>2 groups of 16 (4 matches per day)</td>
+                  <td>4</td>
+                  <td>8</td>
                 </tr>
                 <tr class="is-final">
-                  <td><strong>Grand Final</strong></td>
-                  <td>16</td>
-                  <td>1 group</td>
-                  <td>6</td>
-                  <td>1 Champion</td>
-                  <td>—</td>
                   <td>Jan 30</td>
-                  <td>On site</td>
+                  <td><strong>Grand Final</strong></td>
+                  <td>1 group of 16</td>
+                  <td>6</td>
+                  <td>6</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p class="rounds-table-note">
+            <strong>130 matches in total</strong> · Gap days (no games): Jan 21, 26 and 29. Rounds 1–3 are online; the
+            Grand Final is on site at IIMS College.
+          </p>
         </div>
       </div>
     </section>
@@ -570,7 +514,7 @@
             <article class="timeline-item hud-card">
               <div class="timeline-item__date">Jan 14 – Jan 30</div>
               <h3 class="timeline-item__title">Match Days</h3>
-              <p class="timeline-item__desc">17 days covering online Rounds 1–4 and scheduled break days.</p>
+              <p class="timeline-item__desc">17 days covering Rounds 1–3 online + Grand Final on site.</p>
             </article>
 
             <article class="timeline-item hud-card" style="border-color: var(--accent-amber);">
@@ -587,7 +531,16 @@
     <section class="section" id="registration">
       <div class="container">
         <span class="section-kicker">04 // Squad Entry</span>
-        <h2 class="section-title">Register Your Squad</h2>
+        <div class="reg-heading-row">
+          <h2 class="section-title">Register Your Squad</h2>
+          <div class="pmic-logo-badge">
+            <picture>
+              <source srcset="./assets/logos/pmic-3-logo-white-nobg-sm.avif" type="image/avif">
+              <source srcset="./assets/logos/pmic-3-logo-white-nobg-sm.webp" type="image/webp">
+              <img src="./assets/logos/pmic-3-logo-white-nobg-sm.png" alt="IIMS PMIC 3.0 logo" width="260" height="260" class="pmic-logo-sm">
+            </picture>
+          </div>
+        </div>
         <p class="section-lead">
           Up to 2 teams per college, plus open teams for +2, pass-out, and bachelor's students. Registration runs
           December 12, 2026 to January 8, 2027.
@@ -598,9 +551,9 @@
             <li class="reg-step">
               <span class="reg-step__num">01</span>
               <div>
-                <h3>Assemble Your 4-Player Squad</h3>
-                <p>Confirm your roster under college representation (max 2 teams per college) or the open student
-                  category (+2, pass-out, bachelor's).</p>
+                <h3>Assemble Your Squad (4 Players + 1 Substitute)</h3>
+                <p>Confirm your 4-player starting roster plus 1 substitute under college representation (max 2 teams per
+                  college) or the open student category (+2, pass-out, bachelor's).</p>
               </div>
             </li>
             <li class="reg-step">
@@ -615,7 +568,7 @@
               <span class="reg-step__num">03</span>
               <div>
                 <h3>Complete Team Fee Verification</h3>
-                <p>Entry fee is NPR 5,000 per team, recorded and verified for official slot confirmation.</p>
+                <p>Entry fee is NPR 3,000 per team, recorded and verified for official slot confirmation.</p>
               </div>
             </li>
             <li class="reg-step">
@@ -630,17 +583,17 @@
           <div class="hud-card reg-cta-box">
             <div>
               <div class="section-kicker" style="margin-bottom: 6px;">Entry Fee</div>
-              <div class="reg-fee">NPR 5,000 <span
+              <div class="reg-fee">NPR 3,000 <span
                   style="font-size: 1rem; color: var(--text-secondary); font-family: var(--font-tech);">/ TEAM</span>
               </div>
             </div>
             <p style="margin: 0; color: var(--text-secondary);">
-              Compete for the <strong>NPR 5,50,000</strong> prize pool across 512 slots. Registration closes January 8,
-              2027.
+              Compete for the <strong>NPR 5,00,000</strong> prize pool (NPR 4,00,000 cash + NPR 1,00,000 gadget gifts)
+              across 130 matches. Registration closes January 8, 2027.
             </p>
             <p class="reg-status-line" id="reg-status-line" aria-live="polite">Opens Dec 12, 2026</p>
             <div>
-              <button type="button" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</button>
+              <a href="#registration" class="btn btn--primary btn--lg" data-register-cta>REGISTER NOW</a>
             </div>
             <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
               Need help forming a squad or verifying eligibility? Follow <a href="https://www.instagram.com/iims_esports_club"
@@ -677,7 +630,7 @@
               January 30, 2027 · Kathmandu
             </h3>
             <p style="color: var(--text-secondary); margin: 0 0 18px;">
-              <strong>IIMS College</strong>, Naxal, Bhagwatibahal, Kathmandu. The top 16 squads from Round 4 compete
+              <strong>IIMS College</strong>, Naxal, Bhagwatibahal, Kathmandu. The top 16 squads from Round 3 compete
               live on stage in front of 1,500+ expected visitors, featuring student performances and full broadcast
               coverage.
             </p>
@@ -770,7 +723,7 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
-              <span>What is the registration fee and how many players per team?</span>
+              <span>What is the entry fee and team size?</span>
               <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -778,13 +731,13 @@
               </svg>
             </button>
             <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
-              The entry fee is NPR 5,000 per team. Each squad consists of 4 players (512 teams / 2,048 players total).
+              The entry fee is NPR 3,000 per team. Each team has 4 players plus 1 substitute.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
-              <span>Which rounds are online and which is on-site?</span>
+              <span>How many rounds are there and when are they?</span>
               <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -792,8 +745,9 @@
               </svg>
             </button>
             <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
-              Rounds 1 to 4 (Jan 14–28) are played online. Only the Grand Final on January 30, 2027 is held live on site
-              at IIMS College, Naxal, Kathmandu.
+              There are 3 online qualifying rounds followed by an on-site Grand Final: Round 1 on Jan 14–20, Round 2 on
+              Jan 22–25, Round 3 on Jan 27–28, and the Grand Final on Jan 30 at IIMS College. There are no games on Jan
+              21, 26 and 29.
             </div>
           </div>
 
@@ -807,9 +761,10 @@
               </svg>
             </button>
             <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
-              Each group has 16 teams playing 4 to 6 matches. Scoring combines placement points plus kill points. Round
-              1 advances the top 4 per group (512 → 128), and Rounds 2–4 advance the top 8 per group until 16 finalists
-              reach the Grand Final.
+              Round 1 is split into 25 groups, and each group plays 4 matches. 100 teams move on to Round 2, which has 4
+              groups of 25 teams playing 4 matches each. 32 teams reach Round 3 (2 groups of 16 teams, 4 matches each),
+              and the final 16 teams play 6 matches in one group at the Grand Final. In total there are 130 matches.
+              Points are placement plus kills.
             </div>
           </div>
 
@@ -874,11 +829,18 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <div class="brand-logos" style="margin-bottom: 16px;">
+          <div class="brand-logos footer-logos">
             <picture>
               <source srcset="./assets/logos/iims-college-logo.webp" type="image/webp">
               <img src="./assets/logos/iims-college-logo.png" alt="IIMS College" width="174" height="94"
                 class="brand-logo--iims">
+            </picture>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <picture>
+              <source srcset="./assets/logos/pmic-3-logo-white-nobg-sm.avif" type="image/avif">
+              <source srcset="./assets/logos/pmic-3-logo-white-nobg-sm.webp" type="image/webp">
+              <img src="./assets/logos/pmic-3-logo-white-nobg-sm.png" alt="IIMS PMIC 3.0 logo" width="260" height="260"
+                class="footer-pmic-logo">
             </picture>
             <span class="brand-divider" aria-hidden="true"></span>
             <picture>
@@ -922,6 +884,13 @@
   <div class="reg-modal" id="reg-modal" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title" hidden>
     <div class="reg-modal__backdrop" id="reg-modal-backdrop"></div>
     <div class="reg-modal__dialog hud-card">
+      <div class="reg-modal__logo-wrap">
+        <picture>
+          <source srcset="./assets/logos/pmic-3-logo-white-nobg-sm.avif" type="image/avif">
+          <source srcset="./assets/logos/pmic-3-logo-white-nobg-sm.webp" type="image/webp">
+          <img src="./assets/logos/pmic-3-logo-white-nobg-sm.png" alt="IIMS PMIC 3.0 logo" width="260" height="260" class="reg-modal__logo">
+        </picture>
+      </div>
       <div class="reg-modal__header">
         <h2 class="reg-modal__title" id="reg-modal-title">Registration Status</h2>
         <button type="button" class="reg-modal__close" id="reg-modal-close" aria-label="Close dialog">

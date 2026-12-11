@@ -495,7 +495,7 @@ button {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  padding-top: clamp(32px, 5vw, 64px);
+  padding-top: clamp(20px, 3vw, 40px);
   padding-bottom: 0;
   background: var(--bg-base);
 }
@@ -652,54 +652,47 @@ button {
   }
 }
 
-.hero__eyebrow {
+.hero__logo-wrap {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
+  justify-content: center;
+  margin-bottom: 10px;
+  padding: 0;
+  width: fit-content;
+  margin-inline: auto;
 }
 
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 18px 7px 14px;
-  background: var(--accent-amber);
-  color: #0A0B0E;
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-}
-
-.hero__badge-full {
-  display: none;
-}
-
-.hero__badge-short {
-  display: inline;
-}
-
-@media (min-width: 480px) {
-  .hero__badge-full {
-    display: inline;
+@media (min-width: 960px) {
+  .hero__logo-wrap {
+    justify-content: flex-start;
+    margin-inline: 0;
   }
-  .hero__badge-short {
-    display: none;
+}
+
+.hero__event-logo {
+  width: clamp(96px, 12vw, 160px);
+  height: auto;
+  animation: pmic-logo-enter 0.6s ease-out both;
+}
+
+@keyframes pmic-logo-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
 .hero__headline {
   font-family: var(--font-display);
-  font-size: clamp(3.25rem, 8.8vw, 6.75rem);
+  font-size: clamp(2.85rem, 8vw, 6.25rem);
   font-weight: 700;
   line-height: 0.92;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
 }
 
 .hero__headline span {
@@ -712,19 +705,19 @@ button {
 
 .hero__subtitle {
   font-family: var(--font-tech);
-  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  margin: 0 0 24px;
+  margin: 0 0 18px;
 }
 
 .hero__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 28px;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
 .stat-chip {
@@ -745,6 +738,20 @@ button {
 .stat-chip strong {
   color: var(--accent-amber);
   font-weight: 700;
+}
+
+.stat-chip--prize {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.stat-chip__sub {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  text-transform: none;
 }
 
 .hero__ctas {
@@ -1182,14 +1189,16 @@ button {
   font-weight: 600;
 }
 
-.rounds-table tr.is-break td {
-  background: rgba(56, 189, 248, 0.05);
-  color: var(--accent-blue);
+.rounds-table-note {
+  margin: 14px 0 0;
   font-family: var(--font-tech);
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding-block: 8px;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.rounds-table-note strong {
+  color: var(--accent-amber);
 }
 
 .round-card-meta {
@@ -1327,6 +1336,28 @@ button {
 /* =========================================================
    6. REGISTRATION SECTION
 ========================================================= */
+.reg-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.reg-heading-row .section-title {
+  margin-bottom: 12px;
+}
+
+.pmic-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.pmic-logo-sm {
+  width: 56px;
+  height: auto;
+}
+
 .reg-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1706,6 +1737,28 @@ button {
   display: flex;
   gap: 10px;
   align-items: center;
+}
+
+.reg-modal__logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.reg-modal__logo {
+  width: 68px;
+  height: auto;
+}
+
+.footer-logos {
+  justify-content: flex-start;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
+.footer-pmic-logo {
+  width: 64px;
+  height: auto;
 }
 
 /* Reduced Motion */

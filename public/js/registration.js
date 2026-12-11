@@ -20,7 +20,11 @@ export function validateRegistrationUrl(rawUrl) {
 }
 
 /**
- * Evaluate registration state from a UTC+5:45 timestamp comparison.
+ * Evaluate registration state from UTC+5:45 timestamps.
+ * From REGISTRATION_OPENS_AT onward (including after REGISTRATION_CLOSES_AT),
+ * valid Google Form URLs open directly in a new tab; REGISTRATION_CLOSES_AT
+ * controls the status line only.
+ *
  * @param {number} nowMs
  * @param {{ REGISTRATION_URL: string, REGISTRATION_OPENS_AT: string, REGISTRATION_CLOSES_AT: string }} config
  */
@@ -41,35 +45,28 @@ export function getRegistrationState(nowMs, config) {
     };
   }
 
-  if (nowMs <= closesMs) {
-    if (validUrl) {
-      return {
-        state: 'open-ready',
-        statusLine: 'Registration open · closes Jan 8',
-        modalTitle: '',
-        modalBody: '',
-        modalSub: '',
-        showCountdown: false,
-        openUrl: validUrl
-      };
-    }
+  const statusLine =
+    nowMs <= closesMs
+      ? 'Registration open · closes Jan 8, 2027'
+      : 'Registration period has ended';
 
+  if (validUrl) {
     return {
-      state: 'open-pending',
-      statusLine: 'Registration opening soon',
-      modalTitle: 'Registration Opening Soon',
-      modalBody: 'Registration is opening soon. Please check back shortly.',
-      modalSub: 'Follow us on Instagram, TikTok and YouTube for updates.',
+      state: nowMs <= closesMs ? 'open-ready' : 'after-close-form',
+      statusLine,
+      modalTitle: '',
+      modalBody: '',
+      modalSub: '',
       showCountdown: false,
-      openUrl: ''
+      openUrl: validUrl
     };
   }
 
   return {
-    state: 'closed',
-    statusLine: 'Registration closed',
-    modalTitle: 'Registration Closed',
-    modalBody: 'Registration is closed. Thank you for the response. Follow us for match updates.',
+    state: 'open-pending',
+    statusLine,
+    modalTitle: 'Registration Opening Soon',
+    modalBody: 'Registration is opening soon. Please check back shortly.',
     modalSub: 'Follow us on Instagram, TikTok and YouTube for updates.',
     showCountdown: false,
     openUrl: ''

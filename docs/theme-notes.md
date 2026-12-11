@@ -58,7 +58,7 @@ The 4 theme images establish distinct atmospheric lighting moods that the hero c
 - **Game-UI Buttons**: Clipped top-left / bottom-right corners (`clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)`), amber fill with dark text (`#0A0B0E`), subtle glow on hover.
 - **HUD Corner Brackets**: 4-corner tactical L-brackets on tournament cards, stat chips, and squad-invite social cards.
 - **Kill-Feed Ticker**: Horizontal scrolling tactical ticker showing tournament milestones & live status updates.
-- **Shrinking Safe-Zone**: Pinned scroll visualization showing `512 → 128 → 64 → 32 → 16 → 1 Champion` inside concentric blue/white safe-zone rings.
+- **Shrinking Safe-Zone**: Scroll-synced visualization showing `ALL TEAMS → 100 → 32 → 16 → 1 Champion` inside concentric blue/white safe-zone rings.
 
 ---
 

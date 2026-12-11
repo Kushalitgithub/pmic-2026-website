@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { getRegistrationState, validateRegistrationUrl } from '../public/js/registration.js';
 
 const BASE_CONFIG = {
-  REGISTRATION_URL: 'https://forms.gle/test123',
+  REGISTRATION_URL:
+    'https://docs.google.com/forms/d/e/1FAIpQLSc-RnpibOHiNFFlaktzTLnjgTgvLwHWd7xun2JFv1wM_j9c5w/viewform?usp=publish-editor',
   REGISTRATION_OPENS_AT: '2026-12-12T00:00:00+05:45',
   REGISTRATION_CLOSES_AT: '2027-01-08T23:59:59+05:45'
 };
@@ -10,9 +11,7 @@ const BASE_CONFIG = {
 describe('validateRegistrationUrl', () => {
   it('allows https URLs on docs.google.com and forms.gle', () => {
     expect(validateRegistrationUrl('https://forms.gle/abc')).toBe('https://forms.gle/abc');
-    expect(validateRegistrationUrl('https://docs.google.com/forms/d/e/123/viewform')).toBe(
-      'https://docs.google.com/forms/d/e/123/viewform'
-    );
+    expect(validateRegistrationUrl(BASE_CONFIG.REGISTRATION_URL)).toBe(BASE_CONFIG.REGISTRATION_URL);
   });
 
   it('rejects non-https or disallowed hosts', () => {
@@ -24,7 +23,7 @@ describe('validateRegistrationUrl', () => {
 });
 
 describe('getRegistrationState (mocked Nepal time UTC+5:45)', () => {
-  it('1. before open date: returns before-open with countdown and no URL', () => {
+  it('Dec 11 2026 -> popup with countdown and no URL', () => {
     const now = Date.parse('2026-12-11T23:59:59+05:45');
     const res = getRegistrationState(now, BASE_CONFIG);
     expect(res.state).toBe('before-open');
@@ -34,34 +33,39 @@ describe('getRegistrationState (mocked Nepal time UTC+5:45)', () => {
     expect(res.openUrl).toBe('');
   });
 
-  it('2. open window with valid URL: returns open-ready with URL', () => {
+  it('2026-12-12T00:00:00+05:45 -> opens the form', () => {
     const now = Date.parse('2026-12-12T00:00:00+05:45');
     const res = getRegistrationState(now, BASE_CONFIG);
     expect(res.state).toBe('open-ready');
-    expect(res.statusLine).toBe('Registration open · closes Jan 8');
-    expect(res.openUrl).toBe('https://forms.gle/test123');
+    expect(res.statusLine).toBe('Registration open · closes Jan 8, 2027');
+    expect(res.openUrl).toBe(BASE_CONFIG.REGISTRATION_URL);
   });
 
-  it('3. open window with empty or disallowed URL: returns open-pending modal', () => {
+  it('Jan 5 2027 -> opens the form', () => {
+    const now = Date.parse('2027-01-05T12:00:00+05:45');
+    const res = getRegistrationState(now, BASE_CONFIG);
+    expect(res.state).toBe('open-ready');
+    expect(res.statusLine).toBe('Registration open · closes Jan 8, 2027');
+    expect(res.openUrl).toBe(BASE_CONFIG.REGISTRATION_URL);
+  });
+
+  it('Jan 9 2027 -> still opens the form with ended status line', () => {
+    const now = Date.parse('2027-01-09T00:00:00+05:45');
+    const res = getRegistrationState(now, BASE_CONFIG);
+    expect(res.state).toBe('after-close-form');
+    expect(res.statusLine).toBe('Registration period has ended');
+    expect(res.openUrl).toBe(BASE_CONFIG.REGISTRATION_URL);
+  });
+
+  it('missing or disallowed URL during open window -> opening soon popup', () => {
     const now = Date.parse('2026-12-20T12:00:00+05:45');
     const resEmpty = getRegistrationState(now, { ...BASE_CONFIG, REGISTRATION_URL: '' });
     expect(resEmpty.state).toBe('open-pending');
     expect(resEmpty.modalBody).toBe('Registration is opening soon. Please check back shortly.');
-    expect(resEmpty.showCountdown).toBe(false);
     expect(resEmpty.openUrl).toBe('');
 
     const resBad = getRegistrationState(now, { ...BASE_CONFIG, REGISTRATION_URL: 'https://evil.com/form' });
     expect(resBad.state).toBe('open-pending');
     expect(resBad.openUrl).toBe('');
-  });
-
-  it('4. after close date: returns closed modal', () => {
-    const now = Date.parse('2027-01-09T00:00:00+05:45');
-    const res = getRegistrationState(now, BASE_CONFIG);
-    expect(res.state).toBe('closed');
-    expect(res.statusLine).toBe('Registration closed');
-    expect(res.modalBody).toBe('Registration is closed. Thank you for the response. Follow us for match updates.');
-    expect(res.showCountdown).toBe(false);
-    expect(res.openUrl).toBe('');
   });
 });
