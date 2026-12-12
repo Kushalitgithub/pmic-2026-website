@@ -224,6 +224,22 @@ function requirePath(p, what) {
   }
 }
 
+function copyRulebook() {
+  const filename = 'IIMS-PMIC-2026-Rulebook-v1.0.pdf';
+  const candidates = [
+    path.join(ROOT, 'assets', 'rules', filename),
+    path.join(ROOT, 'assets', 'Rules', filename)
+  ];
+  const src = candidates.find((p) => fs.existsSync(p));
+  if (!src) {
+    console.error(`BUILD ERROR: required rulebook PDF not found at ${candidates[0]}`);
+    process.exit(1);
+  }
+  const destDir = path.join(PUBLIC, 'assets', 'rules');
+  ensureDir(destDir);
+  fs.copyFileSync(src, path.join(destDir, filename));
+}
+
 async function main() {
   requirePath(path.join(ROOT, 'assets', 'logos'), 'source logos directory');
   requirePath(path.join(ROOT, 'assets', 'logos', 'iims-college-logo.png'), 'source logo');
@@ -232,7 +248,8 @@ async function main() {
   copyVendorLibs();
   copySelfHostedFonts();
   generateSocialSpriteAndData();
-  console.log('Assets, vendor libs, fonts, and socials.js prepared in /public.');
+  copyRulebook();
+  console.log('Assets, vendor libs, fonts, rulebook, and socials.js prepared in /public.');
 
   // Build-time safety scans (fail the build on violation).
   execFileSync('node', [path.join(ROOT, 'scripts', 'scan-svg.mjs')], { stdio: 'inherit' });

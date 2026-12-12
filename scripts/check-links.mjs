@@ -57,7 +57,7 @@ function attrValue(m) {
 /**
  * Check a single file's content. Returns a list of problem strings.
  */
-export function checkFileContent(content) {
+export function checkFileContent(content, baseDir = DEFAULT_DIR) {
   const problems = [];
 
   // --- (c) remote-loaded assets ---
@@ -91,13 +91,24 @@ export function checkFileContent(content) {
     }
   }
 
-  // --- (a) external <a href> host allowlist ---
+  // --- (a) external <a href> host allowlist & local assets/** existence ---
   // --- (b) target="_blank" needs rel="noopener noreferrer" ---
   for (const anchorMatch of content.matchAll(ANCHOR_RE)) {
     const anchor = anchorMatch[0];
     const hrefs = Array.from(anchor.matchAll(SRC_RE)).map((m) => attrValue(m[0]));
-    const href = hrefs.find((v) => REMOTE_URL_RE.test(v));
-    if (!href) continue; // same-page / anchor link — fine
+    const externalHref = hrefs.find((v) => REMOTE_URL_RE.test(v));
+    if (!externalHref) {
+      const localAsset = hrefs.find((v) => /^(?:\.?\/)?assets\//i.test(v));
+      if (localAsset && baseDir) {
+        const cleanRel = localAsset.replace(/^\.?\//, '').split('#')[0].split('?')[0];
+        const resolved = path.join(baseDir, cleanRel);
+        if (!fs.existsSync(resolved)) {
+          problems.push(`missing local asset referenced by link: ${localAsset}`);
+        }
+      }
+      continue; // same-page / local link — done
+    }
+    const href = externalHref;
 
     const host = hostOf(href);
     if (!host) {
@@ -130,7 +141,7 @@ export function checkDirectory(dir = DEFAULT_DIR) {
   const results = [];
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');
-    const problems = checkFileContent(content);
+    const problems = checkFileContent(content, dir);
     if (problems.length) results.push({ file, problems });
   }
   return { files, problems: results };

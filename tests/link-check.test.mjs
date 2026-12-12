@@ -63,6 +63,18 @@ describe('checkFileContent', () => {
     expect(problems.length).toBeGreaterThan(0);
     expect(problems[0]).toContain('root-absolute asset path');
   });
+
+  it('passes when local rulebook PDF link resolves to an existing file in /public', () => {
+    const content = '<a href="assets/rules/IIMS-PMIC-2026-Rulebook-v1.0.pdf" download>Rulebook</a>';
+    expect(checkFileContent(content, 'public')).toEqual([]);
+  });
+
+  it('fails when local link points to a missing PDF in /public', () => {
+    const content = '<a href="assets/rules/missing-rulebook.pdf" download>Missing</a>';
+    const problems = checkFileContent(content, 'public');
+    expect(problems.length).toBeGreaterThan(0);
+    expect(problems[0]).toContain('missing local asset');
+  });
 });
 
 describe('checkDirectory on real /public', () => {

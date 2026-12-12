@@ -645,6 +645,22 @@ function initAnimations() {
       }
     });
   }
+
+  // Subtle Rulebook Card Reveal (transform + opacity only)
+  const rulebookCard = document.getElementById('rulebook-card');
+  if (rulebookCard && !isLowEndDevice) {
+    gsap.from(rulebookCard, {
+      y: 20,
+      opacity: 0,
+      duration: 0.55,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: rulebookCard,
+        start: 'top 85%',
+        once: true
+      }
+    });
+  }
 }
 
 // =========================================================
