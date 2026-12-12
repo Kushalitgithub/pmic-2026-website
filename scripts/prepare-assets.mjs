@@ -102,7 +102,7 @@ async function prepareLogosAndFavicons() {
       <polygon points="820,0 1200,0 1200,630 680,630" fill="#F2A900" opacity="0.08"/>
       <text x="80" y="290" font-family="sans-serif" font-weight="900" font-size="74" fill="#FFFFFF" letter-spacing="2">IIMS PMIC 2026</text>
       <text x="80" y="355" font-family="sans-serif" font-weight="700" font-size="28" fill="#F2A900" letter-spacing="3">PUBG MOBILE INTER-COLLEGE CHAMPIONSHIP</text>
-      <text x="80" y="425" font-family="sans-serif" font-weight="600" font-size="22" fill="#A1A7B5">NPR 5,00,000 PRIZE POOL  •  NPR 3,000 / TEAM  •  130 MATCHES</text>
+      <text x="80" y="425" font-family="sans-serif" font-weight="600" font-size="22" fill="#A1A7B5">PRIZE POOL REVEALED SOON  •  NPR 3,000 / TEAM  •  130 MATCHES</text>
       <text x="80" y="535" font-family="sans-serif" font-weight="600" font-size="20" fill="#6B7280">HOSTED BY IIMS COLLEGE, KATHMANDU  |  PRESENTED BY IIMS ESPORTS CLUB</text>
     </svg>
   `);
@@ -225,7 +225,7 @@ function requirePath(p, what) {
 }
 
 function copyRulebook() {
-  const filename = 'IIMS-PMIC-2026-Rulebook-v1.0.pdf';
+  const filename = 'IIMS-PMIC-2026-Rulebook-v1.1.pdf';
   const candidates = [
     path.join(ROOT, 'assets', 'rules', filename),
     path.join(ROOT, 'assets', 'Rules', filename)

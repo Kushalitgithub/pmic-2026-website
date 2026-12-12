@@ -740,20 +740,6 @@ button {
   font-weight: 700;
 }
 
-.stat-chip--prize {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-}
-
-.stat-chip__sub {
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-  text-transform: none;
-}
-
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;

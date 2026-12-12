@@ -65,7 +65,7 @@ describe('checkFileContent', () => {
   });
 
   it('passes when local rulebook PDF link resolves to an existing file in /public', () => {
-    const content = '<a href="assets/rules/IIMS-PMIC-2026-Rulebook-v1.0.pdf" download>Rulebook</a>';
+    const content = '<a href="assets/rules/IIMS-PMIC-2026-Rulebook-v1.1.pdf" download>Rulebook</a>';
     expect(checkFileContent(content, 'public')).toEqual([]);
   });
 
