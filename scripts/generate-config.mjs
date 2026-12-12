@@ -2,7 +2,7 @@
  * scripts/generate-config.mjs
  *
  * Build-time config.json generation for the fully-static deployment option (b)
- * (Netlify / Cloudflare Pages). Reads REGISTRATION_URL and SOCIAL_* from env,
+ * (Netlify / Cloudflare Pages). Reads REGISTRATION_FORMS_* and SOCIAL_* from env,
  * validates them the same way the server does, and writes public/config.json.
  * The frontend falls back to /api/config; when that endpoint doesn't exist it
  * reads config.json instead (handled by frontend JS in deployment option b).
@@ -40,14 +40,19 @@ function validateUrl(value, allowlist) {
 }
 
 function main() {
-  const registrationUrl = process.env.REGISTRATION_URL || '';
+  const interCollege = process.env.REGISTRATION_FORM_INTER_COLLEGE || '';
+  const openBracket = process.env.REGISTRATION_FORM_OPEN_BRACKET || '';
   let registrationOpen = false;
-  if (registrationUrl) {
-    const reg = validateUrl(registrationUrl, REGISTRATION_HOST_ALLOWLIST);
-    if (!reg.ok) {
-      console.error(`generate-config: Invalid REGISTRATION_URL: ${reg.reason}`);
-      process.exit(1);
+  for (const [label, url] of [['REGISTRATION_FORM_INTER_COLLEGE', interCollege], ['REGISTRATION_FORM_OPEN_BRACKET', openBracket]]) {
+    if (url) {
+      const reg = validateUrl(url, REGISTRATION_HOST_ALLOWLIST);
+      if (!reg.ok) {
+        console.error(`generate-config: Invalid ${label}: ${reg.reason}`);
+        process.exit(1);
+      }
     }
+  }
+  if (interCollege || openBracket) {
     const now = Date.now();
     registrationOpen = now >= new Date(DATES.registrationOpensAt).getTime() && now <= new Date(DATES.registrationClosesAt).getTime();
   }
@@ -63,7 +68,7 @@ function main() {
   }
 
   const config = {
-    registrationUrl,
+    registrationForms: { interCollege, openBracket },
     registrationOpen,
     registrationOpensAt: DATES.registrationOpensAt,
     registrationClosesAt: DATES.registrationClosesAt,

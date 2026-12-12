@@ -22,16 +22,17 @@ export function validateRegistrationUrl(rawUrl) {
 /**
  * Evaluate registration state from UTC+5:45 timestamps.
  * From REGISTRATION_OPENS_AT onward (including after REGISTRATION_CLOSES_AT),
- * valid Google Form URLs open directly in a new tab; REGISTRATION_CLOSES_AT
- * controls the status line only.
+ * returns the validated Inter-College and Open Bracket form URLs for the chooser.
  *
  * @param {number} nowMs
- * @param {{ REGISTRATION_URL: string, REGISTRATION_OPENS_AT: string, REGISTRATION_CLOSES_AT: string }} config
+ * @param {{ REGISTRATION_FORMS: { interCollege: string, openBracket: string }, REGISTRATION_OPENS_AT: string, REGISTRATION_CLOSES_AT: string }} config
  */
 export function getRegistrationState(nowMs, config) {
   const opensMs = Date.parse(config.REGISTRATION_OPENS_AT);
   const closesMs = Date.parse(config.REGISTRATION_CLOSES_AT);
-  const validUrl = validateRegistrationUrl(config.REGISTRATION_URL);
+  const formsInput = config.REGISTRATION_FORMS || {};
+  const interCollege = validateRegistrationUrl(formsInput.interCollege);
+  const openBracket = validateRegistrationUrl(formsInput.openBracket);
 
   if (nowMs < opensMs) {
     return {
@@ -41,7 +42,8 @@ export function getRegistrationState(nowMs, config) {
       modalBody: 'Registration form will open from December 12, 2026.',
       modalSub: 'Follow us on Instagram, TikTok and YouTube for updates.',
       showCountdown: true,
-      openUrl: ''
+      showChooser: false,
+      forms: { interCollege: '', openBracket: '' }
     };
   }
 
@@ -50,15 +52,16 @@ export function getRegistrationState(nowMs, config) {
       ? 'Registration open · closes Jan 8, 2027'
       : 'Registration period has ended';
 
-  if (validUrl) {
+  if (interCollege || openBracket) {
     return {
-      state: nowMs <= closesMs ? 'open-ready' : 'after-close-form',
+      state: nowMs <= closesMs ? 'open-chooser' : 'after-close-chooser',
       statusLine,
-      modalTitle: '',
+      modalTitle: 'Choose Registration Type',
       modalBody: '',
       modalSub: '',
       showCountdown: false,
-      openUrl: validUrl
+      showChooser: true,
+      forms: { interCollege, openBracket }
     };
   }
 
@@ -69,6 +72,7 @@ export function getRegistrationState(nowMs, config) {
     modalBody: 'Registration is opening soon. Please check back shortly.',
     modalSub: 'Follow us on Instagram, TikTok and YouTube for updates.',
     showCountdown: false,
-    openUrl: ''
+    showChooser: false,
+    forms: { interCollege: '', openBracket: '' }
   };
 }

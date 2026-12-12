@@ -5,7 +5,10 @@ import { getRegistrationState } from './registration.js';
 // CONFIGURATION
 // =========================================================
 const CONFIG = {
-  REGISTRATION_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSc-RnpibOHiNFFlaktzTLnjgTgvLwHWd7xun2JFv1wM_j9c5w/viewform?usp=publish-editor',
+  REGISTRATION_FORMS: {
+    interCollege: 'https://docs.google.com/forms/d/e/1FAIpQLSfLb4MtKqiRR2G1FR9kvSwqefuzLxw5KdNDYIglrdeIYhLNiA/viewform',
+    openBracket: 'https://docs.google.com/forms/d/e/1FAIpQLSc-RnpibOHiNFFlaktzTLnjgTgvLwHWd7xun2JFv1wM_j9c5w/viewform'
+  },
   REGISTRATION_OPENS_AT: '2026-12-12T00:00:00+05:45',
   REGISTRATION_CLOSES_AT: '2027-01-08T23:59:59+05:45'
 };
@@ -140,15 +143,9 @@ function updateRegistrationStatus() {
 
   const ctas = document.querySelectorAll('[data-register-cta]');
   ctas.forEach((el) => {
-    if (info.openUrl) {
-      el.setAttribute('href', info.openUrl);
-      el.setAttribute('target', '_blank');
-      el.setAttribute('rel', 'noopener noreferrer');
-    } else {
-      el.setAttribute('href', '#registration');
-      el.removeAttribute('target');
-      el.removeAttribute('rel');
-    }
+    el.setAttribute('href', '#registration');
+    el.removeAttribute('target');
+    el.removeAttribute('rel');
   });
 
   return info;
@@ -159,12 +156,17 @@ function initRegistration() {
   setInterval(updateRegistrationStatus, 60000);
 
   const modal = document.getElementById('reg-modal');
+  const dialogEl = modal ? modal.querySelector('.reg-modal__dialog') : null;
   const backdrop = document.getElementById('reg-modal-backdrop');
   const closeBtn = document.getElementById('reg-modal-close');
   const titleEl = document.getElementById('reg-modal-title');
   const bodyEl = document.getElementById('reg-modal-body');
   const subEl = document.getElementById('reg-modal-sub');
   const countdownEl = document.getElementById('reg-modal-countdown');
+  const modalSocialsEl = modal ? modal.querySelector('[data-social-slot="modal"]') : null;
+  const chooserEl = document.getElementById('reg-chooser');
+  const interLink = document.getElementById('reg-option-inter');
+  const openLink = document.getElementById('reg-option-open');
   const ctas = document.querySelectorAll('[data-register-cta]');
 
   let lastTrigger = null;
@@ -191,7 +193,7 @@ function initRegistration() {
     if (!modal) return [];
     return Array.from(
       modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-    );
+    ).filter((el) => !el.hidden && !el.closest('[hidden]'));
   }
 
   function closeModal() {
@@ -207,12 +209,54 @@ function initRegistration() {
     }
   }
 
+  function syncChooserCard(el, url) {
+    if (!el) return false;
+    if (url) {
+      el.setAttribute('href', url);
+      el.hidden = false;
+      return true;
+    }
+    el.removeAttribute('href');
+    el.hidden = true;
+    return false;
+  }
+
   function openModal(info, triggerEl) {
     if (!modal) return;
     lastTrigger = triggerEl || document.activeElement;
     if (titleEl) titleEl.textContent = info.modalTitle;
-    if (bodyEl) bodyEl.textContent = info.modalBody;
-    if (subEl) subEl.textContent = info.modalSub;
+
+    if (dialogEl) {
+      dialogEl.classList.toggle('reg-modal__dialog--chooser', Boolean(info.showChooser));
+    }
+
+    if (info.showChooser && chooserEl) {
+      chooserEl.hidden = false;
+      if (bodyEl) bodyEl.hidden = true;
+      if (subEl) subEl.hidden = true;
+      if (modalSocialsEl) modalSocialsEl.hidden = true;
+      if (countdownEl) countdownEl.hidden = true;
+
+      const hasInter = syncChooserCard(interLink, info.forms.interCollege);
+      const hasOpen = syncChooserCard(openLink, info.forms.openBracket);
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const firstCard = hasInter ? interLink : hasOpen ? openLink : closeBtn;
+      if (firstCard) firstCard.focus();
+      return;
+    }
+
+    if (chooserEl) chooserEl.hidden = true;
+    if (bodyEl) {
+      bodyEl.textContent = info.modalBody;
+      bodyEl.hidden = !info.modalBody;
+    }
+    if (subEl) {
+      subEl.textContent = info.modalSub;
+      subEl.hidden = !info.modalSub;
+    }
+    if (modalSocialsEl) modalSocialsEl.hidden = false;
 
     if (countdownEl) {
       countdownEl.hidden = !info.showCountdown;
@@ -230,11 +274,9 @@ function initRegistration() {
 
   ctas.forEach((btn) => {
     btn.addEventListener('click', (e) => {
+      e.preventDefault();
       const info = updateRegistrationStatus();
-      if (!info.openUrl) {
-        e.preventDefault();
-        openModal(info, e.currentTarget);
-      }
+      openModal(info, e.currentTarget);
     });
   });
 
@@ -274,8 +316,11 @@ async function initConfig() {
     const res = await fetch('/api/config', { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
-      if (data && data.registrationUrl) {
-        CONFIG.REGISTRATION_URL = data.registrationUrl;
+      if (data && data.registrationForms) {
+        CONFIG.REGISTRATION_FORMS = {
+          interCollege: data.registrationForms.interCollege || CONFIG.REGISTRATION_FORMS.interCollege,
+          openBracket: data.registrationForms.openBracket || CONFIG.REGISTRATION_FORMS.openBracket
+        };
         updateRegistrationStatus();
       }
     }

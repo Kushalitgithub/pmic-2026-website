@@ -41,8 +41,8 @@ Registration is an external Google Form linked from a button — there is **no b
 
 ## Configuration
 
-### Set `REGISTRATION_URL`
-Registration is an external Google Form. Set `REGISTRATION_URL` to your form link (must be `https://` on `docs.google.com` or `forms.gle`). Every "REGISTER NOW" button stays enabled and evaluates the Nepal time window (`2026-12-12T00:00:00+05:45` to `2027-01-08T23:59:59+05:45`): before open, after close, or when `REGISTRATION_URL` is empty/invalid, clicking opens an accessible status modal.
+### Set `REGISTRATION_FORMS`
+Registration uses two external Google Forms (`interCollege` and `openBracket`) configured in `CONFIG.REGISTRATION_FORMS` at the top of `public/js/main.js` (must be `https://` on `docs.google.com` or `forms.gle`). Every "REGISTER NOW" button stays enabled and evaluates the Nepal time window (`2026-12-12T00:00:00+05:45` to `2027-01-08T23:59:59+05:45`): before open, clicking opens the countdown modal; from `2026-12-12` onward, clicking opens the two-option registration chooser dialog.
 
 You can inject it at build time via `scripts/prepare-assets.mjs` or serve a `config.json` at build time (see deployment option b below). The frontend in `public/js/main.js` reads it from `/api/config` (server) or `config.json` (static).
 
