@@ -47,9 +47,9 @@ Registration uses two external Google Forms (`interCollege` and `openBracket`) c
 You can inject it at build time via `scripts/prepare-assets.mjs` or serve a `config.json` at build time (see deployment option b below). The frontend in `public/js/main.js` reads it from `/api/config` (server) or `config.json` (static).
 
 ### Edit social links
-All social links, handles, and Simple-Icons SVG paths are centralized in `public/js/socials.js`. Update the `SOCIALS` array there to update nav, hero, community cards, and footer everywhere at once.
+All social links (Discord, Instagram, TikTok, YouTube), handles, and Simple-Icons SVG paths are centralized in `public/js/socials.js`. Update the `SOCIALS` array there to update nav, hero, community cards, and footer everywhere at once.
 
-Allowed hosts (enforced by `scripts/check-links.mjs`): instagram.com, www.instagram.com, tiktok.com, www.tiktok.com, youtube.com, www.youtube.com, docs.google.com, forms.gle, google.com/maps, maps.app.goo.gl.
+Allowed hosts (enforced by `scripts/check-links.mjs`): discord.gg, instagram.com, www.instagram.com, tiktok.com, www.tiktok.com, youtube.com, www.youtube.com, docs.google.com, forms.gle, google.com/maps, maps.app.goo.gl.
 
 ### Toggle the Guests section
 The `#guests` section is hidden by default because influencer attendance is not yet confirmed. Set `SHOW_GUESTS = true` in `public/js/main.js` only when confirmed, and add guest cards inside `<section id="guests">`.

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
-import { siInstagram, siTiktok, siYoutube } from 'simple-icons';
+import { siDiscord, siInstagram, siTiktok, siYoutube } from 'simple-icons';
 
 const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, 'public');
@@ -103,7 +103,7 @@ async function prepareLogosAndFavicons() {
       <text x="80" y="290" font-family="sans-serif" font-weight="900" font-size="74" fill="#FFFFFF" letter-spacing="2">IIMS PMIC 2026</text>
       <text x="80" y="355" font-family="sans-serif" font-weight="700" font-size="28" fill="#F2A900" letter-spacing="3">PUBG MOBILE INTER-COLLEGE CHAMPIONSHIP</text>
       <text x="80" y="425" font-family="sans-serif" font-weight="600" font-size="22" fill="#A1A7B5">PRIZE POOL REVEALED SOON  •  NPR 3,000 / TEAM  •  130 MATCHES</text>
-      <text x="80" y="535" font-family="sans-serif" font-weight="600" font-size="20" fill="#6B7280">HOSTED BY IIMS COLLEGE, KATHMANDU  |  PRESENTED BY IIMS ESPORTS CLUB</text>
+      <text x="80" y="535" font-family="sans-serif" font-weight="600" font-size="20" fill="#6B7280">ORGANIZED BY IIMS ESPORTS CLUB  |  IIMS COLLEGE, KATHMANDU</text>
     </svg>
   `);
 
@@ -158,6 +158,7 @@ function generateSocialSpriteAndData() {
   ensureDir(iconsDir);
 
   const icons = [
+    { id: 'icon-discord', icon: siDiscord },
     { id: 'icon-instagram', icon: siInstagram },
     { id: 'icon-tiktok', icon: siTiktok },
     { id: 'icon-youtube', icon: siYoutube }
@@ -176,6 +177,18 @@ function generateSocialSpriteAndData() {
 
   const socialsModule = `// Single source of truth for IIMS eSports Club social links & Simple-Icons SVG paths
 export const SOCIALS = [
+  {
+    id: 'discord',
+    name: 'Discord',
+    handle: 'discord.gg/95tUESzMg',
+    url: 'https://discord.gg/95tUESzMg',
+    ariaLabel: 'IIMS eSports Club on Discord (opens in a new tab)',
+    roleTitle: 'SQUAD LOBBY & SUPPORT',
+    description: 'Join our Discord for updates, team-finding and support',
+    cta: 'JOIN DISCORD',
+    featured: true,
+    path: '${siDiscord.path}'
+  },
   {
     id: 'instagram',
     name: 'Instagram',

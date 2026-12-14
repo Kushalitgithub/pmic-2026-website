@@ -196,10 +196,20 @@ function initRegistration() {
     ).filter((el) => !el.hidden && !el.closest('[hidden]'));
   }
 
+  function syncFloatingPillDialogState() {
+    const pill = document.getElementById('floating-discord');
+    const menu = document.getElementById('mobile-menu');
+    if (!pill) return;
+    const modalOpen = Boolean(modal && !modal.hidden);
+    const menuOpen = Boolean(menu && menu.classList.contains('is-open'));
+    pill.classList.toggle('is-dialog-open', modalOpen || menuOpen);
+  }
+
   function closeModal() {
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     document.body.style.overflow = '';
+    syncFloatingPillDialogState();
     if (countdownTimer) {
       clearInterval(countdownTimer);
       countdownTimer = null;
@@ -242,6 +252,7 @@ function initRegistration() {
 
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
+      syncFloatingPillDialogState();
       const firstCard = hasInter ? interLink : hasOpen ? openLink : closeBtn;
       if (firstCard) firstCard.focus();
       return;
@@ -269,6 +280,7 @@ function initRegistration() {
 
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    syncFloatingPillDialogState();
     if (closeBtn) closeBtn.focus();
   }
 
@@ -365,12 +377,13 @@ function initCountdowns() {
 }
 
 // =========================================================
-// MOBILE MENU
+// MOBILE MENU & FLOATING DISCORD PILL
 // =========================================================
 function initNavigation() {
   const toggleBtn = document.getElementById('nav-toggle');
   const closeBtn = document.getElementById('mobile-menu-close');
   const menu = document.getElementById('mobile-menu');
+  const pill = document.getElementById('floating-discord');
   const menuLinks = menu ? menu.querySelectorAll('a') : [];
 
   function openMenu() {
@@ -380,6 +393,7 @@ function initNavigation() {
       menu.classList.add('is-open');
       toggleBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
+      if (pill) pill.classList.add('is-dialog-open');
       if (closeBtn) closeBtn.focus();
     });
   }
@@ -389,6 +403,7 @@ function initNavigation() {
     menu.classList.remove('is-open');
     toggleBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    if (pill) pill.classList.remove('is-dialog-open');
     setTimeout(() => {
       if (!menu.classList.contains('is-open')) menu.hidden = true;
     }, 240);
@@ -404,6 +419,23 @@ function initNavigation() {
       closeMenu();
     }
   });
+
+  if (pill) {
+    let lastY = window.scrollY;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const currentY = window.scrollY;
+        if (currentY > lastY && currentY > 180) {
+          pill.classList.add('is-hidden');
+        } else {
+          pill.classList.remove('is-hidden');
+        }
+        lastY = currentY;
+      },
+      { passive: true }
+    );
+  }
 }
 
 // =========================================================

@@ -27,11 +27,27 @@ describe('checkFileContent', () => {
     expect(problems[0]).toContain('noopener noreferrer');
   });
 
-  it('fails on discord.gg links (disallowed host)', () => {
-    const content = '<a href="https://discord.gg/example" target="_blank" rel="noopener noreferrer">Community</a>';
-    const problems = checkFileContent(content);
+  it('passes for discord.gg link with target="_blank" rel="noopener noreferrer"', () => {
+    const content = '<a href="https://discord.gg/95tUESzMg" target="_blank" rel="noopener noreferrer">Discord</a>';
+    expect(checkFileContent(content, 'public')).toEqual([]);
+  });
+
+  it('fails on discord.gg link without rel="noopener noreferrer"', () => {
+    const content = '<a href="https://discord.gg/95tUESzMg" target="_blank">Discord</a>';
+    const problems = checkFileContent(content, 'public');
     expect(problems.length).toBeGreaterThan(0);
-    expect(problems[0]).toContain('discord.gg');
+    expect(problems[0]).toContain('noopener noreferrer');
+  });
+
+  it('fails on discord.com and other Discord-looking hosts', () => {
+    for (const badUrl of [
+      'https://discord.com/invite/95tUESzMg',
+      'https://discordapp.com/invite/95tUESzMg',
+      'https://discord-gift.com/promo'
+    ]) {
+      const problems = checkFileContent(`<a href="${badUrl}" target="_blank" rel="noopener noreferrer">Bad</a>`, 'public');
+      expect(problems.length).toBeGreaterThan(0);
+    }
   });
 
   it('fails on remote script asset', () => {

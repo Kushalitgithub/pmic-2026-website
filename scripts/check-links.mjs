@@ -21,6 +21,7 @@ import path from 'node:path';
 const DEFAULT_DIR = path.join(process.cwd(), 'public');
 
 const ALLOWLIST = new Set([
+  'discord.gg',
   'www.instagram.com',
   'instagram.com',
   'tiktok.com',
@@ -117,6 +118,15 @@ export function checkFileContent(content, baseDir = DEFAULT_DIR) {
     }
     if (!ALLOWLIST.has(host)) {
       problems.push(`external link to disallowed host ${host}: ${href}`);
+    } else if (host === 'discord.gg') {
+      try {
+        const parsed = new URL(href);
+        if (parsed.protocol !== 'https:' || !parsed.pathname || parsed.pathname === '/') {
+          problems.push(`invalid discord.gg invite link: ${href}`);
+        }
+      } catch {
+        problems.push(`unparseable discord.gg link: ${href}`);
+      }
     }
 
     const hasTargetBlank = TARGET_BLANK_RE.test(anchor);

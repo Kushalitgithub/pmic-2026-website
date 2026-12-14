@@ -273,6 +273,14 @@ button {
   fill: currentColor;
 }
 
+.social-link[data-platform="discord"]:hover,
+.social-link[data-platform="discord"]:focus-visible {
+  color: #5865F2;
+  border-color: rgba(88, 101, 242, 0.6);
+  background: rgba(88, 101, 242, 0.12);
+  transform: translateY(-2px);
+}
+
 .social-link[data-platform="instagram"]:hover,
 .social-link[data-platform="instagram"]:focus-visible {
   color: #E4405F;
@@ -1564,17 +1572,23 @@ button {
 }
 
 /* =========================================================
-   7. FOLLOW THE ACTION (3-CARD SOCIAL LOBBY)
+   7. JOIN THE COMMUNITY (4-CARD SQUAD INVITE LOBBY)
 ========================================================= */
 .squad-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 18px;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 640px) {
   .squad-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .squad-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -1589,6 +1603,11 @@ button {
 .squad-card:hover {
   transform: translateY(-4px);
   border-color: var(--border-hud);
+}
+
+.squad-card--featured {
+  border-color: rgba(88, 101, 242, 0.55);
+  background: linear-gradient(160deg, rgba(88, 101, 242, 0.14), var(--bg-elevated) 60%);
 }
 
 .squad-card__head {
@@ -1991,6 +2010,48 @@ button {
 .footer-pmic-logo {
   width: 64px;
   height: auto;
+}
+
+/* Mobile Floating Discord Pill */
+.floating-discord {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 850;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: #5865F2;
+  color: #FFFFFF;
+  font-family: var(--font-tech);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.floating-discord svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.floating-discord.is-hidden,
+.floating-discord.is-dialog-open {
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1100px) {
+  .floating-discord {
+    display: none;
+  }
 }
 
 /* Reduced Motion */

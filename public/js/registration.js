@@ -40,7 +40,7 @@ export function getRegistrationState(nowMs, config) {
       statusLine: 'Opens Dec 12, 2026',
       modalTitle: 'Registration Opens Dec 12',
       modalBody: 'Registration form will open from December 12, 2026.',
-      modalSub: 'Follow us on Instagram, TikTok and YouTube for updates.',
+      modalSub: 'Follow us on Discord, Instagram, TikTok and YouTube for updates.',
       showCountdown: true,
       showChooser: false,
       forms: { interCollege: '', openBracket: '' }
@@ -70,7 +70,7 @@ export function getRegistrationState(nowMs, config) {
     statusLine,
     modalTitle: 'Registration Opening Soon',
     modalBody: 'Registration is opening soon. Please check back shortly.',
-    modalSub: 'Follow us on Instagram, TikTok and YouTube for updates.',
+    modalSub: 'Follow us on Discord, Instagram, TikTok and YouTube for updates.',
     showCountdown: false,
     showChooser: false,
     forms: { interCollege: '', openBracket: '' }
